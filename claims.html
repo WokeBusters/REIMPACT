@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Claims vs Truth — REIMPACT</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700;800&family=Merriweather:wght@400;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+.jump{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.jump a{font-size:14px;font-weight:700;color:var(--navy);text-decoration:none;border:1px solid var(--line);padding:8px 12px;border-radius:3px;background:var(--tint2)}
+.jump a:hover{border-color:var(--red);color:var(--red)}
+.item{border:1px solid var(--line);background:#fff;margin-bottom:18px;scroll-margin-top:16px}
+.item.hl{outline:3px solid var(--red);outline-offset:2px}
+.item-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 16px;padding:14px 18px;border-bottom:1px solid var(--line);background:var(--tint2)}
+.item-head h3{margin:0;font-family:'Merriweather',Georgia,serif;font-size:20px;color:var(--navy)}
+.item-head .meta{font-size:13px;color:var(--faint)}
+.verdict{font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:4px 10px;border-radius:2px;color:#fff;background:var(--navy);white-space:nowrap}
+.verdict.grey{background:#5C6773}
+.verdict.red{background:var(--red)}
+.vs{display:grid;grid-template-columns:1fr 1fr}
+@media (max-width:760px){.vs{grid-template-columns:1fr}}
+.vs > div{padding:16px 18px}
+.vs > div + div{border-left:1px solid var(--line)}
+@media (max-width:760px){.vs > div + div{border-left:0;border-top:1px solid var(--line)}}
+.vs .lab{font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;margin-bottom:6px}
+.vs .a .lab{color:var(--navy)} .vs .b .lab{color:var(--red)}
+.vs p{margin:0;font-size:15px}
+.out{padding:14px 18px;border-top:1px solid var(--line);font-size:15px}
+.links{padding:0 18px 16px;display:flex;flex-wrap:wrap;gap:8px}
+.links a{display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:700;color:#fff;background:var(--navy);padding:9px 14px;text-decoration:none;border-radius:3px;min-height:40px}
+.links a:hover{background:var(--red);color:#fff}
+blockquote{margin:0;padding:14px 18px;font-family:'Merriweather',Georgia,serif;font-size:17px;line-height:1.55;color:var(--ink);background:#FBF8F1;border-left:4px solid var(--navy)}
+.then{background:#F1F2F4}
+.now{background:#fff;position:relative}
+.now::before{content:"";position:absolute;left:0;top:0;bottom:0;width:6px;background:var(--flag)}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+@media (max-width:900px){.cols{grid-template-columns:1fr}}
+.person{border:1px solid var(--line);border-top:4px solid var(--blue);padding:14px 16px;margin-bottom:12px;background:#fff}
+.person.r{border-top-color:var(--red)}
+.person.hl{outline:3px solid var(--red);outline-offset:2px}
+.person h4{margin:0;font-family:'Merriweather',Georgia,serif;font-size:18px;color:var(--navy)}
+.person .meta{font-size:13px;color:var(--faint)}
+.person p{margin:8px 0 6px;font-size:15px}
+.person .st{font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:var(--faint)}
+.ctabs{display:flex;flex-wrap:wrap;border-bottom:3px solid var(--navy);margin:6px 0 18px}
+.ctabs button{background:#fff;border:1px solid var(--line);border-bottom:0;color:var(--navy);font:700 15px 'Public Sans',sans-serif;padding:12px 18px;min-height:46px;cursor:pointer;margin-right:4px}
+.ctabs button[aria-selected="true"]{background:var(--navy);color:#fff;border-color:var(--navy)}
+</style>
+</head>
+<body>
+<div id="chrome-top"></div>
+<main>
+  <div class="page-head pad"><div class="wrap">
+    <div class="kicker">Claims vs Truth</div>
+    <h1 class="page-title">What happened, next to how it was told</h1>
+    <p class="lede">Claims of &ldquo;never been done&rdquo; checked against history, constitutional claims checked against the text and the courts, media errors that were admitted or paid for, and independent reporters under pressure. Every item links to the record; nothing plays automatically.</p>
+    <div id="geoNote" style="margin-top:12px"></div>
+  </div></div>
+
+  <section class="block pad" style="padding-top:8px"><div class="wrap">
+    <div class="ctabs" role="tablist" aria-label="Claims vs Truth topics">
+      <button role="tab" aria-selected="true" data-t="precedent">&ldquo;Never been done&rdquo;</button>
+      <button role="tab" aria-selected="false" data-t="constitution">Constitution check</button>
+      <button role="tab" aria-selected="false" data-t="media">Media record</button>
+      <button role="tab" aria-selected="false" data-t="reporters">Independent reporters</button>
+    </div>
+    <div class="cpane" id="precedent">
+      <p class="lede" style="margin-bottom:10px">Policies called unprecedented, next to the record of when they were done before.</p>
+      <div class="legend" style="margin:0 0 16px"><span><i class="sw pre"></i>Before Jan 20, 2025</span><span><i class="sw post"></i>Since Jan 20, 2025</span></div>
+      <div id="preList"></div>
+    </div>
+    <div class="cpane" id="constitution" hidden>
+      <p class="lede" style="margin-bottom:16px">When a policy is called unconstitutional: the text, and what the Supreme Court has actually said. That includes the cases the administration lost.</p>
+      <div id="conList"></div>
+    </div>
+    <div class="cpane" id="media" hidden><div id="mediaList"></div></div>
+    <div class="cpane" id="reporters" hidden><div id="repList"></div></div>
+  </div></section>
+</main>
+<div id="chrome-bottom"></div>
+<script src="data/reimpact-data.js"></script>
+<script src="assets/common.js"></script>
+<script>
+(function(){
+  var R=window.REIMPACT; R.chrome('claims.html'); var C=R.data.claims, e=R.esc;
+  function links(ls){ return '<div class="links">'+ls.map(function(l){ return '<a href="'+e(l.url)+'" target="_blank" rel="noopener">'+e(l.label)+' <span aria-hidden="true">↗</span></a>'; }).join('')+'</div>'; }
+  function vclass(v){ return /against the administration|Disputed|unverified/i.test(v)?' grey':/admitted/i.test(v)?' red':''; }
+  function render(g){
+    document.getElementById('mediaList').innerHTML=C.media.map(function(m){
+      return '<article class="item'+(g!=='US'&&m.state===g?' hl':'')+'" id="'+e(m.id)+'"><div class="item-head"><div><h3>'+e(m.title)+'</h3><div class="meta">'+e(m.outlet)+' · '+e(m.date)+'</div></div><span class="verdict'+vclass(m.verdict)+'">'+e(m.verdict)+'</span></div>'+
+        '<div class="vs"><div class="a"><div class="lab">What happened</div><p>'+e(m.happened)+'</p></div><div class="b"><div class="lab">How it was reported</div><p>'+e(m.reported)+'</p></div></div>'+
+        '<div class="out"><b>Outcome:</b> '+e(m.outcome)+'</div>'+links(m.links)+'</article>';
+    }).join('');
+    document.getElementById('repList').innerHTML=C.reporters.map(function(r){
+      return '<article class="item'+(g!=='US'&&r.state===g?' hl':'')+'" id="'+e(r.id)+'"><div class="item-head"><div><h3>'+e(r.name)+'</h3><div class="meta">'+e(r.role)+'</div></div><span class="verdict red">In court</span></div>'+
+        '<div class="out" style="border-top:0">'+e(r.summary)+'</div><div class="out"><b>What the law does:</b> '+e(r.what_the_law_does)+'</div><div class="out"><b>Status:</b> '+e(r.status)+'</div>'+links(r.links)+'</article>';
+    }).join('');
+    document.getElementById('conList').innerHTML=C.constitution.map(function(c){
+      return '<article class="item" id="'+e(c.id)+'"><div class="item-head"><div><h3>'+e(c.clause)+'</h3><div class="meta">'+e(c.claim)+'</div></div><span class="verdict'+vclass(c.verdict)+'">'+e(c.verdict)+'</span></div>'+
+        '<blockquote>'+e(c.text)+'</blockquote><div class="out"><b>Current answer:</b> '+e(c.ruling)+'</div>'+links(c.links)+'</article>';
+    }).join('');
+    document.getElementById('preList').innerHTML=C.precedent.map(function(p){
+      return '<article class="item" id="'+e(p.id)+'"><div class="item-head"><h3>'+e(p.claim)+'</h3></div><div class="vs"><div class="then"><div class="lab" style="color:#5C6773">Then</div><p>'+e(p.then)+'</p></div><div class="now" style="padding-left:24px"><div class="lab" style="color:var(--red)">Now</div><p>'+e(p.now)+'</p></div></div><div class="out" style="font-size:14px;color:var(--muted)">'+e(p.note)+'</div>'+links(p.links)+'</article>';
+    }).join('');
+    var n=C.media.concat(C.reporters).filter(function(x){return x.state===g;}).length;
+    document.getElementById('geoNote').innerHTML = g==='US' ? '' : R.badge(n>0, n ? n+' item'+(n>1?'s':'')+' tied to '+R.STATES[g]+' highlighted' : 'Nothing here is tied to '+R.STATES[g]+' yet');
+  }
+  R.onGeo(render);
+  function show(t){ document.querySelectorAll('.ctabs button').forEach(function(x){ x.setAttribute('aria-selected',x.getAttribute('data-t')===t?'true':'false'); }); document.querySelectorAll('.cpane').forEach(function(p){ p.hidden=p.id!==t; }); }
+  document.querySelectorAll('.ctabs button').forEach(function(b){ b.addEventListener('click',function(){ show(b.getAttribute('data-t')); }); });
+  var h=location.hash.slice(1); if(h){ var el=document.getElementById(h); var pane=el&&el.closest('.cpane'); if(pane){ show(pane.id); el.scrollIntoView(); } }
+})();
+</script>
+</body>
+</html>

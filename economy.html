@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Affordability — REIMPACT</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700;800&family=Merriweather:wght@400;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+.card.hl{outline:3px solid var(--red);outline-offset:2px}
+.cmp{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:0;border:1px solid var(--line);margin-top:14px;font-size:14px}
+.cmp > div{padding:9px 12px;border-top:1px solid var(--line)}
+.cmp > div:nth-child(-n+3){border-top:0;font-weight:800;font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+.cmp .r{background:repeating-linear-gradient(135deg,#FBEDEE 0 6px,#fff 6px 12px)}
+.cmp .d{background:#E9F0FA}
+.cmp b{font-family:'Merriweather',Georgia,serif;font-size:17px}
+.rank{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:8px}
+@media (max-width:800px){.rank{grid-template-columns:1fr}}
+.rk{display:grid;grid-template-columns:28px 120px 1fr 74px;align-items:center;gap:8px;font-size:14px;padding:3px 0}
+.rk .bar{height:14px;position:relative;background:#EEF2F7}
+.rk .bar i{position:absolute;left:0;top:0;bottom:0}
+.rk b{text-align:right;font-variant-numeric:tabular-nums}
+.rk button{all:unset;cursor:pointer;color:var(--navy);font-weight:600}
+.rk button:hover{color:var(--red)}
+.facts{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:12px 0 0;font-size:15px}
+.facts dt{color:var(--faint)} .facts dd{margin:0;font-weight:700}
+.rtable{border-collapse:collapse;font-size:14px;min-width:720px;width:100%;max-width:1000px}
+.rtable th{text-align:left;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--faint);border-bottom:2px solid var(--navy);padding:6px 8px}
+.rtable td{padding:5px 8px;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
+.rtable .pr{display:inline-block;padding:0 6px;border:1px solid #0A2A52;background:var(--flag);color:#0A2A52;font-weight:800}
+.rtable .pd{display:inline-block;padding:0 6px;background:#2F5FA7;color:#fff;font-weight:800}
+.rtable{max-height:none}
+.stk{display:flex;height:30px;border:1px solid var(--navy);margin-top:10px}
+.stk i{display:block;height:100%}
+.stkey{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:12px;margin-top:6px;color:var(--muted)}
+.stkey span{display:inline-flex;align-items:center;gap:5px}.stkey i{width:11px;height:11px;display:inline-block;border:1px solid #0A2A52}
+.cmp .tot{font-weight:800}
+</style>
+</head>
+<body>
+<div id="chrome-top"></div>
+<main>
+  <div class="page-head pad"><div class="wrap">
+    <div class="kicker">Affordability</div>
+    <h1 class="page-title">What the basics cost where you live</h1>
+    <p class="lede">Housing, food, getting around and health care for a family of three, state by state, and what is left of a typical paycheck after paying for them. Pick a state to see its cities.</p>
+    <div class="legend"><span><i class="sw pre"></i>Before Jan 20, 2025 · Biden (D)</span><span><i class="sw post"></i>Since Jan 20, 2025 · Trump (R)</span></div>
+  </div></div>
+
+  <section class="block pad"><div class="wrap">
+    <h2 class="sec">Cost of the basics by state</h2>
+    <div class="mapmode" role="group" aria-label="Map colors" style="margin-top:10px">
+      <button type="button" data-mode="party" aria-pressed="true">Governor&rsquo;s party</button>
+      <button type="button" data-mode="cost" aria-pressed="false">Cost of the basics</button>
+      <button type="button" data-mode="left" aria-pressed="false">Left over</button>
+    </div>
+    <div class="map-wrap">
+      <div style="flex:1 1 520px;max-width:760px"><div id="map"></div></div>
+      <div class="map-detail" id="detail" aria-live="polite"></div>
+    </div>
+    <h3 class="kicker" style="margin:26px 0 6px;font-size:13px">Cheapest and most expensive states for the basics</h3>
+    <div class="rank" id="rank"></div>
+  </div></section>
+
+  <section class="block pad" id="report"><div class="wrap">
+    <h2 class="sec">State by state</h2>
+    <p class="lede" style="margin-bottom:14px">Yearly costs for two working adults and one child. Left over is the typical household&rsquo;s income minus these basics, before taxes.</p>
+    <div style="overflow-x:auto"><table class="rtable" id="rtable"></table></div>
+    <p style="font-size:12px;color:var(--faint);margin-top:8px">Sources: <a href="https://livingwage.mit.edu/">MIT Living Wage Calculator</a> (2026 costs: rent from HUD, food from USDA, health care and transportation from federal surveys); <a href="https://gasprices.aaa.com/state-gas-price-averages/">AAA</a> gas prices, Oct 9, 2026; <a href="https://www.epi.org/chart/state-income-poverty-day-2025-figure-a-changes-and-levels-of-median-household-income-and-poverty-rate-2019-2024/">Census median household income, 2024</a>; city dots: <a href="https://www-fd.bea.gov/sites/default/files/2024-12/rpp1224.pdf">BEA price levels by metro area</a>. Download: <a href="data/csv/metrics.csv">metrics.csv</a>.</p>
+  </div></section>
+
+  <section class="block pad" id="fraud"><div class="wrap">
+    <h2 class="sec">Fraud &amp; savings</h2>
+    <p class="lede" style="margin-bottom:14px">Prosecutions and recoveries from Justice Department and inspector-general releases, with claimed savings checked against what auditors could verify.</p>
+    <div class="cards" id="fraudCards"></div>
+  </div></section>
+
+  <section class="block pad"><div class="wrap">
+    <h2 class="sec">National economy</h2>
+    <div id="natNote" style="margin:4px 0 14px"></div>
+    <div class="cards" id="econ"></div>
+  </div></section>
+</main>
+<div id="chrome-bottom"></div>
+<script src="assets/vendor/d3.min.js"></script>
+<script src="assets/vendor/topojson-client.min.js"></script>
+<script src="data/geo-us.js"></script>
+<script src="data/county-2024.js"></script>
+<script src="data/reimpact-data.js"></script>
+<script src="assets/common.js"></script>
+<script>
+(function(){
+  var R=window.REIMPACT; R.chrome('economy.html'); var e=R.esc;
+  var codes=Object.keys(R.data.state_policies);
+  function v(id,k){ var r=R.latest(id,k); return r?r.value:null; }
+  var CATS=[['cost_housing','Housing (rent)','#0A2A52'],['cost_food','Food','#2F5FA7'],['cost_transport','Transportation','#7E9CC6'],['cost_medical','Health care','#B22234']];
+  var cost={}, left={}, inc={};
+  codes.forEach(function(k){ cost[k]=CATS.reduce(function(t,c){ return t+v(c[0],k); },0); inc[k]=v('median_household_income',k); left[k]=inc[k]-cost[k]; });
+  var order=codes.slice().sort(function(a,b){ return cost[a]-cost[b]; });
+  function rng(o){ var xs=codes.map(function(k){return o[k];}); return [Math.min.apply(null,xs),Math.max.apply(null,xs)]; }
+  var cr=rng(cost), lr=rng(left);
+  function ramp(t,a,b){ return '#'+a.map(function(c,i){ return Math.round(c+(b[i]-c)*t).toString(16).padStart(2,'0'); }).join(''); }
+  function cshade(x){ return ramp((x-cr[0])/(cr[1]-cr[0]),[233,240,250],[140,26,40]); }
+  function lshade(x){ return ramp((x-lr[0])/(lr[1]-lr[0]),[246,226,228],[10,42,82]); }
+  function partyAvg(fn,p){ var n=0,d=0; codes.forEach(function(k){ if(k!=='DC'&&R.party(k)===p){ var pop=v('population',k), x=fn(k); if(x!=null){ n+=x*pop; d+=pop; } } }); return n/d; }
+  function both(fn){ return [partyAvg(fn,'R'),partyAvg(fn,'D')]; }
+  var cmpRows=CATS.map(function(c){ return [c[1],both(function(k){return v(c[0],k);}),'$']; });
+  cmpRows.push(['Total basics',both(function(k){return cost[k];}),'$','tot']);
+  cmpRows.push(['Gas, per gallon',both(function(k){return v('gas_price',k);}),'g']);
+  cmpRows.push(['Median household income',both(function(k){return inc[k];}),'$']);
+  cmpRows.push(['Left over',both(function(k){return left[k];}),'$','tot']);
+  var mode='party';
+  var MET=R.data.places.metros.items, mlo=80, mhi=118;
+  function mshade(x){ var t=Math.max(0,Math.min(1,(x-mlo)/(mhi-mlo))), a=[246,227,229], b=[140,26,40]; return '#'+a.map(function(c,i){ return Math.round(c+(b[i]-c)*t).toString(16).padStart(2,'0'); }).join(''); }
+  var metroPts=MET.map(function(m){ return {lat:m.lat,lon:m.lon,states:m.states,fill:mshade(m.rpp),stroke:'#0A2A52',sw:1,r:4.5,label:m.metro+': prices '+m.rpp+' (U.S. = 100)'}; });
+  function money(x){ return '$'+R.fmt(Math.round(x),0); }
+  function k1(x){ return '$'+R.fmt(x/1000,1)+'K'; }
+
+  function metroList(g){
+    var ms=MET.filter(function(m){ return m.states.indexOf(g)>-1; }).sort(function(a,b){ return b.rpp-a.rpp; });
+    if(!ms.length) return '';
+    return '<div class="kicker" style="margin-top:14px">Cities · price level (U.S. average = 100)</div><div style="max-height:200px;overflow:auto;margin-top:6px">'+ms.map(function(m){ return '<div style="display:flex;justify-content:space-between;gap:10px;font-size:14px;padding:3px 0;border-bottom:1px solid var(--line)"><span>'+e(m.metro)+'</span><b style="color:'+(m.rpp>=100?'#8C1A28':'#0A2A52')+'">'+m.rpp+'</b></div>'; }).join('')+'</div>';
+  }
+  function card(c){ return '<div class="card'+(c.hl?' hl':'')+'"><div class="fig">'+e(c.fig)+'</div><div class="cap">'+e(c.cap)+'</div>'+(c.viz||'')+'<div class="src">Source: '+R.src(c.row)+'</div></div>'; }
+  function rankRow(k,i){
+    var w=cost[k]/cr[1]*100, fill=R.party(k)==='R'?'var(--flag)':'#2F5FA7';
+    return '<div class="rk"><span>'+(i+1)+'</span><button type="button" data-st="'+k+'">'+e(R.STATES[k])+'</button><span class="bar"><i style="width:'+w.toFixed(0)+'%;background:'+fill+(R.party(k)==='R'?';border:1px solid #0A2A52':'')+'"></i></span><b>'+k1(cost[k])+'</b></div>';
+  }
+  document.getElementById('rank').innerHTML='<div>'+order.slice(0,10).map(rankRow).join('')+'</div><div>'+order.slice(-10).map(function(k,i){ return rankRow(k,order.length-10+i); }).join('')+'</div>';
+  document.getElementById('rank').onclick=function(ev){ var b=ev.target.closest('[data-st]'); if(b) R.setGeo(b.getAttribute('data-st')); };
+  function stack(k){
+    var parts=CATS.map(function(c){ return [c[1],v(c[0],k),c[2]]; }); parts.push(['Left over',Math.max(0,left[k]),'#fff']);
+    return '<div class="stk" role="img" aria-label="'+parts.map(function(p){return p[0]+' '+money(p[1]);}).join(', ')+'">'+parts.map(function(p){ return '<i title="'+p[0]+' '+money(p[1])+'" style="width:'+(p[1]/inc[k]*100).toFixed(1)+'%;background:'+p[2]+'"></i>'; }).join('')+'</div>'+
+      '<div class="stkey">'+parts.map(function(p){ return '<span><i style="background:'+p[2]+'"></i>'+p[0]+' '+k1(p[1])+'</span>'; }).join('')+'</div>';
+  }
+
+  function draw(g){
+    var legends={cost:[cshade,cr,'Cost of the basics'],left:[lshade,lr,'Left over after the basics']};
+    var L=legends[mode]||legends.cost;
+    R.usMap(document.getElementById('map'),{
+      mode:mode==='party'?'party':'data', title:(mode==='party'?'States by governor’s party':L[2])+' · dots: city price levels',
+      dataColor:function(k){ return L[0](mode==='left'?left[k]:cost[k]); },
+      legend:'<span><i style="background:'+L[0](L[1][0])+'"></i>'+k1(L[1][0])+'</span><span style="flex:0 0 120px;height:12px;background:linear-gradient(90deg,'+L[0](L[1][0])+','+L[0](L[1][1])+')"></span><span><i style="background:'+L[0](L[1][1])+'"></i>'+k1(L[1][1])+'</span>',
+      label:function(k){ return R.STATES[k]+' ('+R.party(k)+'): basics '+money(cost[k])+' a year, '+money(left[k])+' left over'; },
+      points:metroPts, pointLegend:'<span><i class="dot" style="background:#F6E3E5"></i>Cheaper city</span><span><i class="dot" style="background:#8C1A28"></i>Pricier city</span>',
+      onPick:function(k){ R.setGeo(k); }
+    });
+    var d=document.getElementById('detail');
+    if(g==='US'){
+      d.innerHTML='<div class="kicker">Republican-led vs Democratic-led states</div>'+
+        '<div class="cmp"><div>Per year</div><div class="r">Republican governor</div><div class="d">Democratic governor</div>'+
+        cmpRows.map(function(r){ var f=r[2]==='g'?function(x){return '$'+x.toFixed(2);}:money; var cl=r[3]?' class="tot"':''; return '<div'+cl+'>'+r[0]+'</div><div class="r"><b>'+f(r[1][0])+'</b></div><div class="d"><b>'+f(r[1][1])+'</b></div>'; }).join('')+'</div>'+
+        '<p style="font-size:13px;color:var(--faint);margin-top:10px">Family of three. Averages weighted by population; D.C. excluded.</p>';
+    } else {
+      var rank=order.indexOf(g)+1;
+      var mn = g==='MN' ? '<p style="margin:12px 0 0;padding:10px 12px;background:var(--red-soft);border-left:4px solid var(--red);font-size:14px"><b>Fraud:</b> under Gov. Tim Walz (D), federal prosecutors estimate fraud in state-run programs could top $9 billion, with 98 people charged. Walz dropped his reelection bid in January 2026. <a href="#fraud">See fraud section</a></p>' : '';
+      d.innerHTML='<div class="kicker">'+e(R.STATES[g])+' · '+(R.party(g)==='R'?'Republican':'Democratic')+' governor</div><div class="fig">'+money(cost[g])+'</div><p style="margin:2px 0 0;color:var(--muted)">Basics per year · #'+rank+' cheapest of 51</p>'+
+        '<div class="kicker" style="margin-top:12px;color:var(--navy)">Where a '+k1(inc[g])+' household income goes</div>'+stack(g)+
+        '<dl class="facts"><dt>Left over</dt><dd>'+money(left[g])+'</dd><dt>Gas</dt><dd>$'+v('gas_price',g).toFixed(2)+' a gallon</dd></dl>'+mn+
+        metroList(g)+
+        '<button type="button" class="btn-line" style="margin-top:12px" id="clr">Back to nationwide</button>';
+      document.getElementById('clr').onclick=function(){ R.setGeo('US'); };
+    }
+    document.getElementById('natNote').innerHTML = g==='US' ? '' : R.badge(false,'National figures');
+    document.getElementById('fraudCards').innerHTML=fraudCards(g);
+    document.querySelectorAll('#rtable tr[data-st]').forEach(function(tr){ tr.style.background=tr.getAttribute('data-st')===g?'var(--red-soft)':''; });
+  }
+  document.querySelectorAll('.mapmode button').forEach(function(b){ b.addEventListener('click',function(){ mode=b.getAttribute('data-mode'); document.querySelectorAll('.mapmode button').forEach(function(x){ x.setAttribute('aria-pressed',x===b?'true':'false'); }); draw(R.geo()); }); });
+
+  var cpi=R.row('cpi_yoy','US','2026-08'), c24=R.row('cpi_yoy','US','2024'), c25=R.row('cpi_yoy','US','2025');
+  var u0=R.row('unemployment_rate','US','2025-01'), u1=R.row('unemployment_rate','US','2026-09');
+  var tr=R.latest('tariff_effective_rate'), tl=R.latest('household_total_cost_low'), th=R.latest('household_total_cost_high');
+  var j=[R.row('payroll_change','US','2026-07'),R.row('payroll_change','US','2026-08'),R.row('payroll_change','US','2026-09')];
+  var g1=R.row('gdp_growth','US','2026-Q1'), g2=R.row('gdp_growth','US','2026-Q2'), core=R.latest('cpi_core_yoy');
+  document.getElementById('econ').innerHTML=[
+    {fig:'$'+R.fmt(tl.value,0)+'–$'+R.fmt(th.value,0),cap:'Added cost per household per year: tariffs plus higher gasoline (our estimate)',row:th},
+    {fig:cpi.value+'%',cap:'Inflation, 12 months to August 2026 (2024 average '+c24.value+'%, 2025 average '+c25.value+'%)',viz:R.bars([c24.value,c25.value,cpi.value],['2024 avg','2025 avg','Aug 2026'],['pre','post','post'],4,[c24.value+'%',c25.value+'%',cpi.value+'%']),row:cpi},
+    {fig:core.value+'%',cap:'Core inflation in May 2026, when headline peaked at 4.2%: the gap was mostly gasoline',row:core},
+    {fig:'+'+R.fmt(j[2].value/1000,0)+'K',cap:'Jobs added in September 2026; still growing (August +133K)',viz:R.bars(j.map(function(r){return Math.abs(r.value);}),['Jul (−)','Aug','Sep'],['post','post','post'],140000),row:j[2]},
+    {fig:g2.value+'%',cap:'Real GDP growth, Q2 2026 annual rate (Q1: '+g1.value+'%)',row:g2},
+    {fig:tr.value+'%',cap:'Average effective tariff rate (Apr 2026)',row:tr}
+  ].map(card).join('');
+
+  var d24=R.row('hc_fraud_defendants','US','2024'), d25=R.row('hc_fraud_defendants','US','2025'), d26=R.row('hc_fraud_defendants','US','2026');
+  var a24=R.row('hc_fraud_amount','US','2024'), a25=R.row('hc_fraud_amount','US','2025'), a26=R.row('hc_fraud_amount','US','2026');
+  var cms=R.latest('cms_fraud_prevented'), dc=R.latest('doge_claimed_savings'), du=R.latest('doge_unexecuted');
+  var mn=R.latest('fraud_estimate','MN'), mnc=R.latest('fraud_charged','MN');
+  function fraudCards(g){
+    return [
+      {fig:'$'+mn.value+'B',cap:'Minnesota under Gov. Tim Walz (D): fraud in state-run federal programs could top $9 billion, per federal prosecutors; '+mnc.value+' charged. Walz dropped his reelection bid in January 2026.',row:mn,hl:g==='MN'},
+      {fig:String(d26.value),cap:'Charged in the 2026 national health care fraud takedown, a record (2024: '+d24.value+'; 2025: '+d25.value+')',viz:R.bars([d24.value,d25.value,d26.value],['2024','2025','2026'],['pre','post','post'],480,[d24.value,d25.value,d26.value]),row:d26},
+      {fig:'$'+a25.value+'B',cap:'Intended loss in the 2025 takedown, the largest ever (2024: $'+a24.value+'B; 2026: $'+a26.value+'B)',viz:R.bars([a24.value,a25.value,a26.value],['2024','2025','2026'],['pre','post','post'],16,['$'+a24.value+'B','$'+a25.value+'B','$'+a26.value+'B']),row:a25},
+      {fig:'$'+cms.value+'B+',cap:'Fraudulent Medicare and Medicaid claims stopped before payment, announced with the 2025 takedown',row:cms},
+      {fig:'$'+dc.value+'B',cap:'DOGE savings claims reviewed by GAO (Aug 2026): most grant savings could not be verified, and $'+du.value+'B was never carried out',row:dc}
+    ].map(card).join('');
+  }
+  document.getElementById('rtable').innerHTML='<thead><tr><th>#</th><th>State</th><th>Gov.</th>'+CATS.map(function(c){return '<th>'+c[1]+'</th>';}).join('')+'<th>Total basics</th><th>Gas/gal</th><th>Household income</th><th>Left over</th></tr></thead><tbody>'+
+    order.map(function(k,i){
+      return '<tr data-st="'+k+'"><td>'+(i+1)+'</td><td>'+e(R.STATES[k])+'</td><td>'+(R.party(k)==='R'?'<span class="pr">R</span>':'<span class="pd">D</span>')+'</td>'+CATS.map(function(c){ return '<td>'+money(v(c[0],k))+'</td>'; }).join('')+'<td><b>'+money(cost[k])+'</b></td><td>$'+v('gas_price',k).toFixed(2)+'</td><td>'+money(inc[k])+'</td><td><b>'+money(left[k])+'</b></td></tr>'; }).join('')+'</tbody>';
+  R.onGeo(draw);
+})();
+</script>
+</body>
+</html>

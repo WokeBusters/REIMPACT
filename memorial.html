@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>In Memoriam — REIMPACT</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700;800&family=Merriweather:wght@400;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+.cases{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:20px}
+.case{border:1px solid var(--line);background:#fff;display:flex;flex-direction:column;scroll-margin-top:20px}
+.case:target{outline:3px solid var(--red);outline-offset:2px}
+.case .photo{aspect-ratio:16/9;background:#E4E9F0;display:flex;align-items:center;justify-content:center;color:var(--faint);font-family:'Merriweather',Georgia,serif;font-size:42px;font-weight:700;filter:grayscale(1)}
+.case .photo img{width:100%;height:100%;object-fit:cover}
+.case .body{padding:20px;display:flex;flex-direction:column;gap:6px;flex:1}
+.case .name{font-family:'Merriweather',Georgia,serif;font-weight:900;font-size:24px;color:var(--navy)}
+.case .meta{font-size:14px;color:var(--faint)}
+.case p{margin:6px 0 0;font-size:15px}
+.status{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:2px 8px;border-radius:2px;color:#fff;background:var(--navy)}
+.status.charged{background:#5C6773}
+.case .tag{margin-top:auto;padding-top:14px;font-size:13px;color:var(--faint)}
+.statement{background:var(--navy-deep);color:#fff;padding:34px 0;border-bottom:4px solid var(--red)}
+.statement p{font-family:'Merriweather',Georgia,serif;font-size:clamp(20px,2.4vw,28px);line-height:1.45;margin:0;max-width:920px}
+.statement p b{color:#fff}
+.rules{font-size:14px;color:var(--muted);columns:2 320px;padding-left:18px}
+.rules li{margin-bottom:6px;break-inside:avoid}
+</style>
+</head>
+<body>
+<div id="chrome-top"></div>
+<div id="ticker"></div>
+<div class="statement pad"><div class="wrap"><p id="statement"></p></div></div>
+<main>
+  <div class="page-head pad"><div class="wrap">
+    <div class="kicker">In Memoriam</div>
+    <h1 class="page-title">Behind every number, a name</h1>
+    <p class="lede">Documented cases, stated only as far as court records and reporting support. Photos appear only with the family&rsquo;s permission.</p>
+    <div id="geoNote"></div>
+  </div></div>
+  <section class="block pad"><div class="wrap"><div class="cases" id="cases"></div></div></section>
+  <section class="block pad" id="harmed"><div class="wrap">
+    <h2 class="sec">Harmed</h2>
+    <p class="lede" style="margin-bottom:16px">People who survived and have spoken publicly about what happened to them.</p>
+    <div class="cases" id="harmedList"></div>
+  </div></section>
+  <section class="block pad"><div class="wrap">
+    <h2 class="sec">How a case is added</h2>
+    <ul class="rules" id="rules"></ul>
+  </div></section>
+</main>
+<div id="chrome-bottom"></div>
+<script src="data/reimpact-data.js"></script>
+<script src="assets/common.js"></script>
+<script>
+(function(){
+  var R=window.REIMPACT; R.chrome('memorial.html');
+  R.ticker(document.getElementById('ticker'));
+  var M=R.data.memorial;
+  document.getElementById('statement').textContent=M.statement||'';
+  document.getElementById('rules').innerHTML=M.inclusion_rules.map(function(r){ return '<li>'+R.esc(r)+'</li>'; }).join('');
+  function fmtDate(d){ if(!d) return ''; var p=d.split('-'); var mo=['January','February','March','April','May','June','July','August','September','October','November','December'];
+    return p.length===3 ? mo[+p[1]-1]+' '+(+p[2])+', '+p[0] : p.length===2 ? mo[+p[1]-1]+' '+p[0] : p[0]; }
+  function render(g){
+    var all=M.cases.filter(function(c){ return g==='US' || c.state===g; });
+    var list=all.filter(function(c){ return (c.loss_type||'killed')==='killed'; }), hurt=all.filter(function(c){ return c.loss_type==='injured'; });
+    document.getElementById('geoNote').innerHTML = g==='US' ? '' : R.badge(true, list.length+' documented case'+(list.length===1?'':'s')+' in '+R.STATES[g]);
+    var el=document.getElementById('cases');
+    if(!list.length){ el.innerHTML='<p style="color:var(--muted)">No documented cases from '+R.esc(R.STATES[g])+' in the database yet. <button type="button" class="btn-line" id="all">Show all cases</button></p>'; document.getElementById('all').onclick=function(){ R.setGeo('US'); }; return; }
+    function card(c){
+      var ini=c.name.split(' ').map(function(p){return p[0];}).join('').slice(0,2);
+      var photo=(c.photo&&c.photo_permission)?'<img src="'+R.esc(c.photo)+'" alt="Photo of '+R.esc(c.name)+'">':'<span aria-hidden="true">'+R.esc(ini)+'</span>';
+      var place=[c.city,c.state,c.country==='US'?'':c.country].filter(Boolean).join(', ');
+      return '<article class="case" id="'+R.esc(c.id)+'"><div class="photo">'+photo+'</div><div class="body">'+
+        '<div><span class="status '+R.esc(c.case_status)+'">'+R.esc(c.case_status)+'</span></div>'+
+        '<div class="name">'+R.esc(c.name)+'</div><div class="meta">'+[c.age,place,fmtDate(c.date_of_death)].filter(function(x){return x!==''&&x!=null;}).map(R.esc).join(' · ')+'</div>'+
+        '<p>'+R.esc(c.summary)+'</p><p><b>Outcome:</b> '+R.esc(c.outcome)+'</p>'+
+        '<div class="tag">Sources: '+c.sources.map(function(u,i){ return '<a href="'+R.esc(u)+'" target="_blank" rel="noopener">'+(i+1)+'</a>'; }).join(' · ')+' · last verified '+R.esc(c.last_verified)+'</div>'+
+        '</div></article>';
+    }
+    el.innerHTML=list.map(card).join('');
+    document.getElementById('harmedList').innerHTML = hurt.length ? hurt.map(card).join('') : '<p style="color:var(--muted)">None documented'+(g==='US'?'':' in '+R.esc(R.STATES[g]))+' yet.</p>';
+    if(location.hash){ var t=document.getElementById(location.hash.slice(1)); if(t) t.scrollIntoView(); }
+  }
+  R.onGeo(render);
+})();
+</script>
+</body>
+</html>

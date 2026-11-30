@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Crime — REIMPACT</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700;800&family=Merriweather:wght@400;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+.hbars{display:flex;flex-direction:column;gap:10px;max-width:760px}
+.hb{display:grid;grid-template-columns:150px 1fr 60px;align-items:center;gap:12px;font-size:14px}
+.hb .t{height:22px;background:#EEF2F7;position:relative}
+.hb .f{position:absolute;right:50%;top:0;bottom:0;background:var(--flag);border:1px solid var(--navy)}
+.hb .z{position:absolute;left:50%;top:-4px;bottom:-4px;width:2px;background:var(--faint)}
+.hb b{text-align:right;font-variant-numeric:tabular-nums}
+.case{border:1px solid var(--line);border-left:4px solid var(--red);padding:16px 18px;background:#fff}
+.case h3{font-family:'Merriweather',Georgia,serif;margin:0;font-size:22px;color:var(--navy)}
+.case .meta{font-size:13px;color:var(--faint);margin-top:2px}
+.case p{margin:8px 0 0;font-size:15px}
+.card.hl{outline:3px solid var(--red);outline-offset:2px}
+.dcchart{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:12px;align-items:end;height:260px;max-width:820px;border-bottom:2px solid var(--navy);padding-top:24px;margin-bottom:34px}
+.dcchart .c{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%}
+.dcchart .v{font-weight:800;font-size:15px;color:var(--navy);margin-bottom:4px;font-variant-numeric:tabular-nums}
+.dcchart .b{width:70%}
+.dcchart .y{font-size:13px;color:var(--faint);margin-top:6px;position:relative;top:22px}
+.dcchart .c.peak .v{color:var(--red)}
+</style>
+</head>
+<body>
+<div id="chrome-top"></div>
+<main>
+  <div class="page-head pad"><div class="wrap">
+    <div class="kicker">Crime</div>
+    <h1 class="page-title">Safer streets, and the cases that changed the law</h1>
+    <p class="lede">Crime nationally and in Washington, D.C., plus the cases that pushed states to keep repeat violent offenders off the street.</p>
+    <div class="legend"><span><i class="sw pre"></i>Before Jan 20, 2025 · Biden (D)</span><span><i class="sw post"></i>Since Jan 20, 2025 · Trump (R)</span></div>
+    <div id="geoNote" style="margin-top:10px"></div>
+  </div></div>
+
+  <section class="block pad"><div class="wrap">
+    <h2 class="sec">Big-city crime, 2025 vs 2024</h2>
+    <p class="lede" style="margin-bottom:16px">Council on Criminal Justice, year-end 2025: 11 of 13 offense types fell across large U.S. cities.</p>
+    <div class="hbars" id="hbars"></div>
+    <div class="cards" style="margin-top:22px" id="natCards"></div>
+  </div></section>
+
+  <section class="block pad"><div class="wrap">
+    <h2 class="sec">Washington, D.C.: from record killings to now</h2>
+    <p class="lede" style="margin-bottom:16px">Homicides in the nation&rsquo;s capital each year. Blue years had a Democratic president, striped years a Republican. The federal surge began in August 2025.</p>
+    <div class="dcchart" id="dcChart" role="img" aria-label="D.C. homicides by year"></div>
+    <p style="font-size:13px;color:var(--faint);margin:6px 0 18px">Source: <a href="https://cjcc.dc.gov/sites/default/files/dc/sites/cjcc/2008-2025%20Violent%20Crime%20Trends.pdf">D.C. Criminal Justice Coordinating Council</a>. 2026 so far, compared with the same period of 2025 (Metropolitan Police Department, preliminary through Aug 10):</p>
+    <div class="cards" id="dcCards"></div>
+  </div></section>
+
+  <section class="block pad"><div class="wrap">
+    <h2 class="sec">Cases</h2>
+    <p class="lede" style="margin-bottom:16px">Accused people are described as charged until a court convicts them.</p>
+    <div class="cards" id="cases" style="grid-template-columns:repeat(auto-fill,minmax(340px,1fr))"></div>
+  </div></section>
+</main>
+<div id="chrome-bottom"></div>
+<script src="data/reimpact-data.js"></script>
+<script src="assets/common.js"></script>
+<script>
+(function(){
+  var R=window.REIMPACT; R.chrome('crime.html');
+  var cats=[['homicide_change_cities','Homicide'],['gun_assault_change_cities','Gun assault'],['robbery_change_cities','Robbery'],['carjacking_change_cities','Carjacking'],['car_theft_change_cities','Car theft'],['sexual_assault_change_cities','Sexual assault']];
+  document.getElementById('hbars').innerHTML=cats.map(function(c){
+    var r=R.latest(c[0]), v=r.value, w=Math.abs(v)/50*50;
+    return '<div class="hb"><span>'+c[1]+'</span><span class="t" role="img" aria-label="'+c[1]+' '+v+'%"><span class="f" style="width:'+w+'%"></span><span class="z"></span></span><b>'+(v>0?'+':v<0?'−':'')+Math.abs(v)+'%</b></div>';
+  }).join('');
+  var hom=R.latest('homicide_change_cities'), fbi=R.latest('murder_change'), vc=R.latest('violent_crime_change');
+  document.getElementById('natCards').innerHTML=[
+    {fig:'−'+Math.abs(fbi.value)+'%',cap:'Murder nationally in 2024 (FBI). The decline began before 2025.',viz:R.bars([Math.abs(fbi.value),Math.abs(hom.value)],['2024 (FBI)','2025 (35 cities)'],['pre','post'],25,['−15%','−21%']),row:fbi},
+    {fig:'≈4.0',cap:'Projected 2025 homicide rate per 100,000, which would be the lowest since 1900 if national data confirm it',row:hom}
+  ].map(card).join('');
+  function card(c){ return '<div class="card'+(c.hl?' hl':'')+'"><div class="fig">'+R.esc(c.fig)+'</div><div class="cap">'+R.esc(c.cap)+'</div>'+(c.viz||'')+'<div class="src">Source: '+R.src(c.row)+'</div></div>'; }
+  var dh=R.latest('homicide_change','DC'), dt=R.latest('total_crime_change','DC'), dv=R.latest('violent_crime_change','DC');
+  var cases=R.data.memorial.cases.filter(function(c){ return c.policy_link==='crime'; });
+
+  (function(){
+    var yrs=['2019','2020','2021','2022','2023','2024','2025'], rep={'2019':1,'2020':1,'2025':1}, vals=yrs.map(function(y){ return R.row('homicides','DC',y).value; }), mx=Math.max.apply(null,vals);
+    document.getElementById('dcChart').innerHTML=yrs.map(function(y,i){
+      var h=(vals[i]/mx*200).toFixed(0), bg=rep[y]?'background:var(--flag);border:1px solid #0A2A52':'background:#2F5FA7';
+      return '<div class="c'+(vals[i]===mx?' peak':'')+'"><span class="v">'+vals[i]+(vals[i]===mx?' (peak)':'')+'</span><span class="b" style="height:'+h+'px;'+bg+'"></span><span class="y">'+y+'</span></div>';
+    }).join('');
+  })();
+  R.onGeo(function(g){
+    document.getElementById('dcCards').innerHTML=[
+      {fig:'−'+Math.abs(dh.value)+'%',cap:'Homicides',row:dh,hl:g==='DC'},
+      {fig:'−'+Math.abs(dt.value)+'%',cap:'Total crime (property crime −23%, car theft −53%)',row:dt,hl:g==='DC'},
+      {fig:'+'+dv.value+'%',cap:'Violent crime overall (assault with a dangerous weapon +41%, robbery −15%). Homicides fell from 274 in 2023 to 128 in 2025.',row:dv,hl:g==='DC'}
+    ].map(card).join('');
+    var list=cases.filter(function(c){ return g==='US'||c.state===g; });
+    document.getElementById('cases').innerHTML = list.length ? list.map(function(c){
+      return '<article class="case"><h3>'+R.esc(c.name)+'</h3><div class="meta">'+R.esc(c.age)+' · '+R.esc(c.city)+', '+R.esc(c.state)+' · status: '+R.esc(c.case_status)+'</div><p>'+R.esc(c.summary)+'</p><p>'+R.esc(c.outcome)+'</p><p style="font-size:13px"><a href="memorial.html#'+R.esc(c.id)+'">Memorial entry</a> · '+c.sources.map(function(u,i){return '<a href="'+R.esc(u)+'" target="_blank" rel="noopener">Source '+(i+1)+'</a>';}).join(' · ')+'</p></article>';
+    }).join('') : '<p style="color:var(--muted)">No documented crime cases from '+R.esc(R.STATES[g])+' in the database yet.</p>';
+    document.getElementById('geoNote').innerHTML = g==='US' ? '' : g==='DC' ? R.badge(true,'D.C. figures highlighted below') : R.badge(false,'National and city figures. '+R.STATES[g]+' crime data is the next pipeline addition (FBI Crime Data Explorer)');
+  });
+})();
+</script>
+</body>
+</html>

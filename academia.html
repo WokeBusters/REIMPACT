@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Academia — REIMPACT</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700;800&family=Merriweather:wght@400;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+.hb{display:grid;grid-template-columns:210px 1fr 90px;align-items:center;gap:10px;font-size:14px;padding:3px 0}
+@media (max-width:640px){.hb{grid-template-columns:120px 1fr 70px}}
+.hb .t{height:18px;background:#EEF2F7;position:relative}
+.hb .t i{position:absolute;left:0;top:0;bottom:0}
+.hb b{text-align:right;font-variant-numeric:tabular-nums}
+.hb.low .t i{background:#B22234} .hb.high .t i{background:#0A2A52} .hb.mid .t i{background:#9DB3D3}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+@media (max-width:900px){.two{grid-template-columns:1fr}}
+.stack{display:flex;height:44px;border:1px solid var(--navy);margin:10px 0 6px}
+.stack div{display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:#fff;overflow:hidden;white-space:nowrap}
+.panel{border:1px solid var(--line);border-top:4px solid var(--navy);padding:16px 18px;background:#fff}
+.panel.hl{outline:3px solid var(--red);outline-offset:2px}
+.panel h3{margin:0 0 4px;font-family:'Merriweather',Georgia,serif;font-size:20px;color:var(--navy)}
+.src{font-size:12px;color:var(--faint);margin-top:10px}
+.src a{color:var(--faint)}
+.why{background:var(--navy);color:#fff}
+.why .kicker{color:#F2A7B0}
+.atabs{display:flex;flex-wrap:wrap;gap:0;border-bottom:3px solid var(--navy);margin:6px 0 16px}
+.atabs button{background:#fff;border:1px solid var(--line);border-bottom:0;color:var(--navy);font:700 15px 'Public Sans',sans-serif;padding:12px 18px;min-height:46px;cursor:pointer;margin-right:4px}
+.atabs button[aria-selected="true"]{background:var(--navy);color:#fff;border-color:var(--navy)}
+.tgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+@media (max-width:1050px){.tgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){.tgrid{grid-template-columns:1fr}}
+.tpanel .panel{padding:12px 14px}
+.tpanel .panel h3{font-size:17px}
+.tpanel .hb{grid-template-columns:130px 1fr 66px;font-size:13px;padding:2px 0}
+.tpanel .hb .t{height:13px}
+.tpanel p{font-size:13px}
+.tcards{margin-top:14px;grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (max-width:1050px){.tcards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.tcards .card .fig{font-size:28px}
+.why h3{margin:4px 0 6px;font-family:'Merriweather',Georgia,serif;font-size:18px;color:#fff}
+.why p{margin:6px 0 0;color:#DCE4EF}
+.hb.me .t i{outline:2px solid var(--red);outline-offset:1px}.hb.me span:first-child{color:var(--red);font-weight:800}
+.rtab{width:100%;border-collapse:collapse;font-size:13px;margin-top:6px}.rtab th{text-align:right;font-size:11px;color:var(--faint);text-transform:uppercase;letter-spacing:.04em;padding:3px 4px;border-bottom:2px solid var(--navy)}.rtab th:first-child,.rtab td:first-child{text-align:left}.rtab td{text-align:right;padding:4px;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}.rtab tr.me td{color:var(--red);font-weight:800}
+.roi{border-top-color:var(--red);display:grid;grid-template-columns:1.1fr 1fr 1fr;gap:20px;align-items:start}
+@media (max-width:900px){.roi{grid-template-columns:1fr}}
+.roi .good{border-left:5px solid #0A2A52;padding:6px 12px;background:#F3F6FB}.roi .bad{border-left:5px solid #B22234;padding:6px 12px;background:#FBEDEE}
+.roi .good b,.roi .bad b{display:block;font-family:Merriweather,Georgia,serif;font-size:17px}
+</style>
+</head>
+<body>
+<div id="chrome-top"></div>
+<main>
+  <div class="page-head pad"><div class="wrap">
+    <div class="kicker">Academia</div>
+    <h1 class="page-title">The top universities: who is on campus, who pays, and what they teach</h1>
+    <div id="geoNote"></div>
+  </div></div>
+  <section class="pad" style="padding-bottom:36px"><div class="wrap">
+    <div class="atabs" role="tablist" aria-label="Academia topics">
+      <button role="tab" aria-selected="true" data-t="foreign">Foreign Influence &amp; Money</button>
+      <button role="tab" aria-selected="false" data-t="culture">Culture &amp; Indoctrination</button>
+    </div>
+    <div class="tpanel" data-p="foreign">
+      <div class="tgrid">
+        <div class="panel why" id="whyPanel"></div>
+        <div class="panel" id="intlTop"></div>
+        <div class="panel" id="natPanel"></div>
+        <div class="panel" id="moneyTop"></div>
+        <div class="panel" id="moneyConcern"></div>
+        <div class="panel" id="aidFraud"></div>
+      </div>
+      <div class="cards tcards" id="cards"></div>
+    </div>
+    <div class="tpanel" data-p="culture" hidden>
+      <div class="tgrid">
+        <div class="panel why" id="indocNote"></div>
+        <div class="panel" id="faculty"></div>
+        <div class="panel" id="speech"></div>
+        <div class="panel" id="classRace"></div>
+        <div class="panel" id="degrees"></div>
+        <div class="panel" id="pay"></div>
+      </div>
+      <div class="panel roi" id="roi" style="margin-top:14px"></div>
+    </div>
+  </div></section>
+</main>
+<div id="chrome-bottom"></div>
+<script src="data/reimpact-data.js"></script>
+<script src="assets/common.js"></script>
+<script>
+(function(){
+  var R=window.REIMPACT; R.chrome('academia.html'); var A=R.data.academia, e=R.esc;
+  function src(u,n){ return '<div class="src">Source: <a href="'+e(u)+'" target="_blank" rel="noopener">'+e(n)+'</a></div>'; }
+  function hbars(list,max,fmt,cls){ return list.map(function(x){ var c=typeof cls==='function'?cls(x):cls||'high'; return '<div class="hb '+c+'"><span>'+e(x[0])+'</span><span class="t"><i style="width:'+(x[1]/max*100).toFixed(1)+'%"></i></span><b>'+fmt(x[1])+'</b></div>'; }).join(''); }
+  var N=A.international.national, T=A.top, F=A.foreign_money, M=A.majors, FS=T.free_speech;
+  var ST={'Carnegie Mellon':'PA','Columbia':'NY','MIT':'MA','Harvard':'MA','Yale':'CT','Princeton':'NJ','Penn':'PA','Stanford':'CA','Dartmouth':'NH','Brown':'RI','Cornell':'NY','NYU':'NY','Carnegie Mellon University':'PA','Barnard College':'NY','Columbia University':'NY','Northeastern University':'MA','New York University':'NY'};
+  function stOf(n){ if(ST[n]) return ST[n]; for(var k in ST){ if(n.indexOf(k)===0) return ST[k]; } return ''; }
+  var geo='US';
+  function mine(n){ return geo!=='US' && stOf(n)===geo; }
+  function renderGeo(){
+    document.getElementById('intlTop').innerHTML='<div class="kicker">Foreign students at top universities</div><h3>Up to 45% of students come from abroad</h3>'+
+      hbars(T.intl_share.map(function(x){return [x.school,x.intl_pct];}),50,function(v){return v+'%';},function(x){return 'high'+(mine(x[0])?' me':'');})+
+      '<p style="font-size:13px;color:var(--muted)">Share of all students, undergraduate and graduate. Nationwide the share is about '+T.intl_national_context.share_of_us_higher_ed_pct+'%. Latest year each school reports (2023–2025).</p>'+
+      '<div class="src">Sources: '+T.intl_share.map(function(x){ return '<a href="'+e(x.source)+'" target="_blank" rel="noopener">'+e(x.school)+'</a>'; }).join(' · ')+'</div>';
+    document.getElementById('speech').innerHTML='<div class="kicker">Free speech rankings, '+e(FS.report.match(/\d{4}/)[0])+'</div><h3>Four Ivy League schools rank in the bottom 31 of '+FS.schools_ranked+'</h3>'+
+      hbars(Object.keys(FS.ivy_ranks).map(function(k){return [k,FS.ivy_ranks[k]];}).sort(function(a,b){return b[1]-a[1];}),FS.schools_ranked,function(v){return '#'+v;},function(x){return (x[1]>200?'low':x[1]>100?'mid':'high')+(mine(x[0])?' me':'');})+
+      '<p style="font-size:13px;color:var(--muted)">Ivy League ranks; longer bar is worse. Nationwide, '+FS.national_stats.shouting_down_acceptable_at_least_rarely_pct+'% of students say shouting down a speaker is acceptable at least rarely, and '+FS.national_stats.violence_acceptable_at_least_rarely_pct+'% say the same of violence.</p>'+src(FS.source,'FIRE College Free Speech Rankings');
+    var cr=T.class_race.filter(function(c){ return c.white_pct!=null || c.intl_pct!=null; });
+    function pc(x){ return x==null?'–':Math.round(x)+'%'; }
+    document.getElementById('classRace').innerHTML='<div class="kicker">Freshman class entering 2025, by race</div><h3>The first classes after the Supreme Court banned racial preferences</h3>'+
+      '<table class="rtab"><thead><tr><th>School</th><th>Asian</th><th>Black</th><th>Hispanic</th><th>White</th><th>Foreign</th></tr></thead><tbody>'+
+      cr.map(function(c){ return '<tr'+(mine(c.school)?' class="me"':'')+'><td>'+e(c.school)+'</td><td>'+pc(c.asian_pct)+'</td><td>'+pc(c.black_pct)+'</td><td>'+pc(c.hispanic_pct)+'</td><td>'+pc(c.white_pct)+'</td><td>'+pc(c.intl_pct)+'</td></tr>'; }).join('')+'</tbody></table>'+
+      '<p style="font-size:12px;color:var(--muted)">Schools report differently; at Yale, Columbia and Stanford students can pick more than one race, so rows can add up to more than 100%. Harvard does not publish a white share.</p>'+
+      '<div class="src">Sources: '+cr.map(function(c){ return '<a href="'+e(c.source)+'" target="_blank" rel="noopener">'+e(c.school)+'</a>'; }).join(' · ')+'</div>';
+    var hits=T.intl_share.map(function(x){return x.school;}).concat(Object.keys(FS.ivy_ranks)).filter(function(n){return stOf(n)===geo;});
+    document.getElementById('geoNote').innerHTML = geo==='US' ? '' : hits.length ? R.badge(true,'Schools in '+R.STATES[geo]+' highlighted') : R.badge(false,'None of the schools shown are in '+R.STATES[geo]+'; school-level data for every state comes next (federal IPEDS records)');
+  }
+  document.getElementById('natPanel').innerHTML='<div class="kicker">Nationwide · '+e(N.year)+'</div><h3>'+R.fmt(N.total,0)+' international students</h3>'+
+    hbars([['India',N.india],['China',N.china],['On OPT work permits',N.opt]],N.india,function(v){return R.fmt(v,0);})+
+    '<p style="font-size:14px;color:var(--muted)">OPT lets graduates stay and work for one to three years; it grew 21% in a year.</p>'+src(N.source,N.source_name);
+  document.getElementById('moneyTop').innerHTML='<div class="kicker">Foreign money, Section 117 disclosures</div><h3>$'+F.total_2025_usd_bn+'B in 2025 · $'+F.cumulative_usd_bn+'B since '+F.cumulative_since+'</h3><p style="font-size:14px;color:var(--muted);margin:0 0 8px">Largest recipients, all years:</p>'+
+    hbars(F.top_recipients_cumulative_usd_bn,4.5,function(v){return '$'+v+'B';})+'<p style="font-size:14px;color:var(--muted)">Top 2025 sources: '+e(F.top_sources_2025.join(', '))+'.</p>'+src(F.source,F.source_name);
+  document.getElementById('moneyConcern').innerHTML='<div class="kicker">From countries of concern</div><h3>China, Russia, Venezuela and others</h3><p style="font-size:14px;color:var(--muted);margin:0 0 8px">Largest recipients, all years:</p>'+
+    hbars(F.countries_of_concern_usd_m,650,function(v){return '$'+v+'M';},'low')+src(F.source,F.source_name);
+  document.getElementById('whyPanel').innerHTML='<div class="kicker">Why it matters</div><h3>Immigration and foreign money run through the top universities</h3>'+
+    '<p>Student visas are one of the largest legal routes into the country: '+R.fmt(N.total,0)+' international students, and '+R.fmt(N.opt,0)+' working on Optional Practical Training permits after graduation.</p>'+
+    '<p>At the most selective schools a quarter to nearly half of all students come from abroad, against about 6% nationwide.</p>'+
+    '<p>Foreign governments and companies sent U.S. colleges $'+F.total_2025_usd_bn+'B in 2025, with Qatar and China among the top sources.</p>'+
+    '<div class="src" style="color:#9DB3D3">Figures and sources in the panels on this tab.</div>';
+  document.getElementById('aidFraud').innerHTML='<div class="kicker">Student-aid fraud</div><h3>1.2 million fake applications in one state system</h3>'+
+    hbars([['Fake applications (CA community colleges, 2024)',1200000],['Suspected fake enrollments',223000]],1200000,function(v){return R.fmt(v,0);},'low')+
+    '<p>&ldquo;Ghost students&rdquo; using stolen identities took at least $11.1 million from California community colleges in a year. In June 2025 the Education Department began requiring government ID from new federal aid applicants.</p>'+
+    src('https://www.fox5ny.com/news/scammers-using-ai-steal-college-financial-aid-what-we-know','Associated Press via FOX 5 New York (June 2025)');
+  var FA=T.faculty, L16=FA[1], L18=FA[0], HE=FA[2], YB=FA[4];
+  function ratio(s){ return parseFloat(s); }
+  document.getElementById('faculty').innerHTML='<div class="kicker">Professors’ politics</div><h3>About 11 Democrats for every Republican</h3>'+
+    '<p style="font-size:13px;color:var(--muted);margin:0 0 6px">Registered Democrats per Republican:</p>'+
+    hbars([['Historians, 40 top universities',ratio(L16.by_field.history)],['Journalism professors',ratio(L16.by_field.journalism_communications)],['Psychologists',ratio(L16.by_field.psychology)],['All five fields, 40 top universities',ratio(L16.dem_rep_ratio)],['51 top liberal arts colleges',ratio(L18.dem_rep_ratio)]],35,function(v){return v+' : 1';},'low')+
+    '<p style="font-size:13px;color:var(--muted)">39% of top liberal arts colleges had effectively no Republican professors. Yale, 2025: '+YB.dem_pct+'% of faculty registered Democrats, '+YB.rep_pct+'% Republicans; '+e(YB.departments_with_zero_republicans)+' departments had none.</p>'+
+    '<div class="src">Sources: <a href="'+e(L16.source)+'">Econ Journal Watch 2016</a> · <a href="'+e(L18.source)+'">Academic Questions 2018</a> · <a href="'+e(YB.source)+'">Buckley Institute 2025</a></div>';
+  document.getElementById('indocNote').innerHTML='<div class="kicker">What it adds up to</div><h3>One viewpoint, little room to answer</h3>'+
+    '<p>Professors at leading universities lean left by about 11 to 1, and in history the ratio passes 30 to 1.</p>'+
+    '<p>Across the country, 71% of students say shouting down a speaker is acceptable at least rarely, and most hold back their views in class.</p>'+
+    '<p>Nationwide, '+HE.liberal_or_far_left_pct+'% of faculty call themselves liberal or far left, against '+(HE.conservative_pct+HE.far_right_pct).toFixed(1)+'% conservative or far right.</p>'+
+    '<div class="src" style="color:#9DB3D3"><a style="color:#9DB3D3" href="'+e(HE.source)+'">UCLA HERI faculty survey</a> · other figures in the panels on this tab.</div>';
+  document.getElementById('degrees').innerHTML='<div class="kicker">Bachelor’s degrees awarded, 2020–21</div><h3>17 engineering degrees for every gender or ethnic studies degree</h3>'+
+    hbars(M.degrees_2020_21.filter(function(d){ return ['Engineering','Computer science','Psychology','Visual and performing arts','English','Area, ethnic, cultural and gender studies'].indexOf(d[0])>-1; }),130000,function(v){return R.fmt(v,0);},function(x){ return /Engineering|Computer/.test(x[0])?'high':'low'; })+src(M.degrees_source,M.degrees_source_name);
+  var early=M.early_career_pay.slice().sort(function(a,b){return b[1]-a[1];});
+  document.getElementById('pay').innerHTML='<div class="kicker">Early-career median pay by major</div><h3>Engineers start at about double</h3>'+
+    hbars(early,85000,function(v){return '$'+R.fmt(v/1000,1)+'K';},function(x){return x[1]>=70000?'high':'low';})+src(M.pay_source,M.pay_source_name);
+  var O=M.roi;
+  document.getElementById('roi').innerHTML='<div><div class="kicker">Is college worth it?</div><h3 style="font-size:22px">College pays. Weak degrees don’t.</h3><p style="font-size:14px;margin:6px 0 0">'+O.bachelors_negative_pct+'% of bachelor’s programs leave students worse off than not going at all. The losses are concentrated in a few fields; the strongest degrees return more than half a million dollars over a career.</p>'+src(O.source,O.source_name+' ('+R.fmt(O.programs,0)+' programs)')+'</div>'+
+    '<div class="good"><span class="kicker" style="color:#0A2A52">Pays off</span><b>'+e(O.high_fields)+'</b><p style="margin:4px 0 0;font-size:14px">'+e(O.high_roi)+'</p></div>'+
+    '<div class="bad"><span class="kicker">Rarely pays off</span><b>'+e(O.low_fields)+'</b><p style="margin:4px 0 0;font-size:14px">'+e(O.low_roi)+'</p></div>';
+  var pre=R.row('ed_staff','US','2025-01'), post=R.row('ed_staff','US','2025-07'), sc=R.latest('school_choice_optin_states'), SE=T.settlements.filter(function(x){return x.amount_usd;}).sort(function(a,b){return b.amount_usd-a.amount_usd;});
+  document.getElementById('cards').innerHTML=[
+    {fig:'$'+Math.round(T.settlements_total_cash_usd.value/1e6)+'M',cap:'Paid by top universities in 2025 to restore federal funding, with campus reforms. Harvard has not settled; the administration seeks $1B.',viz:R.bars(SE.map(function(x){return x.amount_usd/1e6;}),SE.map(function(x){return x.school;}),SE.map(function(){return 'post';}),240,SE.map(function(x){return '$'+Math.round(x.amount_usd/1e6)+'M';})),src:SE.map(function(x){return '<a href="'+e(x.source)+'" target="_blank" rel="noopener">'+e(x.school)+'</a>';}).join(' · ')},
+    {fig:'−'+Math.round((1-post.value/pre.value)*100)+'%',cap:'Education Department staff, about '+R.fmt(pre.value,0)+' to '+R.fmt(post.value,0)+', after the Supreme Court let the cuts proceed (July 14, 2025)',viz:R.bars([pre.value,post.value],['Before','After'],['pre','post'],4500,[R.fmt(pre.value,0),R.fmt(post.value,0)]),src:R.src(post)},
+    {fig:String(sc.value),cap:'States in, or signaling they will join, the first federal school-choice tax credit (Oct 2026)',src:R.src(sc)}
+  ].map(function(c){ return '<div class="card"><div class="fig">'+e(c.fig)+'</div><div class="cap">'+e(c.cap)+'</div>'+(c.viz||'')+'<div class="src">Source: '+c.src+'</div></div>'; }).join('');
+
+  document.querySelectorAll('.atabs button').forEach(function(b){ b.addEventListener('click',function(){
+    document.querySelectorAll('.atabs button').forEach(function(x){ x.setAttribute('aria-selected',x===b?'true':'false'); });
+    document.querySelectorAll('.tpanel').forEach(function(p){ p.hidden = p.getAttribute('data-p')!==b.getAttribute('data-t'); });
+  }); });
+  R.onGeo(function(g){ geo=g; renderGeo(); });
+})();
+</script>
+</body>
+</html>

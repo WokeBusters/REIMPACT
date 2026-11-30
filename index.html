@@ -1,0 +1,477 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>REIMPACT — Impact of Republicans in 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700;800&family=Merriweather:wght@400;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+.dash{padding-top:28px;padding-bottom:36px}
+.dash-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px 32px;margin-bottom:20px}
+.dash-title{margin:6px 0 0;font-family:'Merriweather',Georgia,serif;font-weight:900;font-size:clamp(26px,3.2vw,38px);line-height:1.15;color:var(--navy)}
+.dash-title span{color:var(--red)}
+.dash-sub{margin:6px 0 0;color:var(--muted);font-size:15px;max-width:640px}
+
+.window{border:1px solid var(--line);background:#fff;box-shadow:0 1px 0 var(--line)}
+.win-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 20px;background:var(--navy);color:#fff;padding:10px 16px 10px 20px}
+.win-title{font-weight:700;font-size:15px;letter-spacing:.02em}
+.win-title small{font-weight:500;color:#C9D3E0;margin-left:8px}
+.tabs{display:flex;background:var(--navy-deep);border-radius:4px;padding:3px;gap:3px}
+.tabs button{background:transparent;border:0;color:#C9D3E0;font:600 14px 'Public Sans',sans-serif;padding:8px 16px;min-height:40px;border-radius:3px;cursor:pointer}
+.tabs button[aria-selected="true"]{background:#fff;color:var(--navy);font-weight:800}
+.win-body{padding:20px}
+
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+@media (max-width:1080px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.grid{grid-template-columns:minmax(0,1fr)}}
+.tile{position:relative;display:flex;flex-direction:column;text-align:left;background:var(--tint2);border:1px solid var(--line);border-top:4px solid var(--navy);padding:14px 16px 12px;min-height:208px;font:inherit;color:inherit;cursor:pointer;transition:border-color .15s,box-shadow .15s}
+.tile:hover{border-color:var(--blue-mid);box-shadow:0 2px 10px rgba(17,46,81,.10)}
+.tile .t-k{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--faint)}
+.tile .t-fig{font-family:'Merriweather',Georgia,serif;font-weight:900;font-size:40px;line-height:1.05;color:var(--navy);margin-top:6px;font-variant-numeric:tabular-nums}
+.tile .t-cap{font-size:14px;color:var(--muted);margin-top:4px;min-height:42px}
+.tile .t-viz{margin-top:auto;padding-top:8px;height:46px}
+.tile .t-viz svg{display:block;width:100%;height:46px}
+.tile .t-more{position:absolute;right:12px;top:12px;font-size:12px;font-weight:700;color:var(--blue)}
+
+/* combined ledger */
+.ledger{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr) minmax(0,1fr);gap:16px;align-items:stretch}
+@media (max-width:1000px){.ledger{grid-template-columns:minmax(0,1fr)}}
+.col{border:1px solid var(--line);background:var(--tint2)}
+.col h3{margin:0;padding:12px 16px;font-size:13px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#fff}
+.col.costs h3{background:#3D4551}
+.col.gains h3{background:var(--navy)}
+.lrow{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:11px 16px;border-top:1px solid var(--line);width:100%;background:none;border-left:0;border-right:0;border-bottom:0;font:inherit;color:inherit;text-align:left;cursor:pointer}
+.lrow:hover{background:#fff}
+.lrow .lab{font-size:14px;color:var(--muted)}
+.lrow .val{font-family:'Merriweather',Georgia,serif;font-weight:900;font-size:19px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.lrow .ba{display:flex;align-items:center;gap:8px;white-space:nowrap}
+.lrow .bef{font-size:13px;font-weight:700;color:#1F4E8C;background:#DCE6F5;padding:2px 7px}
+.lrow .arr{color:var(--faint);font-size:13px}
+.lrow .val{color:var(--navy)}
+.flagchip{display:inline-block;width:10px;height:22px;background:var(--flag);border:1px solid #3C3B6E;flex:none}
+.verdict{background:var(--navy);color:#fff;padding:22px 24px;display:flex;flex-direction:column;gap:12px}
+.verdict .big{font-family:'Merriweather',Georgia,serif;font-weight:700;font-size:20px;line-height:1.3;color:#F6E3E5}
+.verdict p{margin:0;font-size:15px;color:#DCE4EF;line-height:1.55}
+.split-bar{display:flex;height:26px;margin-top:4px;border:1px solid #2E4A70}
+.split-bar div{display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:#fff;white-space:nowrap;overflow:hidden}
+.verdict .note{font-size:12px;color:#9DB3D3}
+.verdict .btn-line{border-color:#fff;color:#fff;align-self:flex-start}
+.verdict .btn-line:hover{background:rgba(255,255,255,.08)}
+
+:root{--flag:repeating-linear-gradient(135deg,#B22234 0 4px,#FFFFFF 4px 7px,#3C3B6E 7px 11px,#FFFFFF 11px 14px)}
+.foot-note{margin-top:14px;font-size:13px;color:var(--faint);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 24px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 20px;align-items:center}
+.legend span{display:inline-flex;align-items:center;gap:8px}
+.sw{display:inline-block;width:22px;height:12px}
+.sw.pre{background:#4A72B8}
+.sw.post{background:var(--flag);border:1px solid #3C3B6E}
+.tile .t-cost{color:#3D4551;background:#E3E6EA;padding:1px 6px;margin-left:6px;letter-spacing:.06em}
+
+/* drawer */
+.scrim{position:fixed;inset:0;background:rgba(11,30,54,.45);opacity:0;pointer-events:none;transition:opacity .2s;z-index:40}
+.scrim.open{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(500px,100%);background:#fff;z-index:50;transform:translateX(100%);transition:transform .25s ease;display:flex;flex-direction:column;box-shadow:-6px 0 24px rgba(0,0,0,.18)}
+.drawer.open{transform:none}
+.d-head{background:var(--navy);color:#fff;padding:18px 20px;display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
+.d-head .kicker{color:#9DB3D3}
+.d-title{font-family:'Merriweather',Georgia,serif;font-weight:900;font-size:22px;margin-top:4px;line-height:1.25}
+.d-close{background:none;border:1px solid #fff;color:#fff;width:44px;height:44px;flex:none;cursor:pointer;font-size:20px;line-height:1}
+.d-body{padding:20px;overflow-y:auto;flex:1}
+.d-fig{font-family:'Merriweather',Georgia,serif;font-weight:900;font-size:52px;line-height:1;color:var(--navy)}
+.d-body p{font-size:16px;line-height:1.6;margin:14px 0 0}
+.d-facts{list-style:none;padding:0;margin:18px 0 0;border-top:1px solid var(--line)}
+.d-facts li{display:flex;justify-content:space-between;gap:16px;padding:9px 0;border-bottom:1px solid var(--line);font-size:14px}
+.d-facts li b{font-variant-numeric:tabular-nums;text-align:right}
+.d-crit{margin-top:18px;padding:14px 16px;background:var(--tint);border-left:4px solid var(--faint);font-size:14px;line-height:1.55}
+.d-src{margin-top:18px;font-size:13px}
+.d-src ul{margin:6px 0 0;padding-left:18px}
+.d-src li{margin:3px 0}
+.d-page{margin-top:18px;display:inline-block;font-weight:700}
+@media (prefers-reduced-motion:reduce){.drawer,.scrim{transition:none}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+  <pattern id="flag" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="14" height="14" fill="#FFFFFF"/><rect width="4" height="14" fill="#B22234"/><rect x="7" width="4" height="14" fill="#0A2A52"/></pattern>
+  <pattern id="hatch" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="4" height="4" fill="#9DB3D3"/><line x1="0" y1="0" x2="0" y2="4" stroke="#112E51" stroke-width="2"/></pattern>
+</defs></svg>
+<div id="chrome-top"></div>
+
+<main class="dash pad"><div class="wrap">
+  <div class="dash-head">
+    <div>
+      <div class="kicker" style="color:var(--blue)">Under President Trump&rsquo;s half term · United States · updated October 2026</div>
+      <h1 class="dash-title">REIMPACT: <span>Impact of Republicans in 2026</span></h1>
+      <p class="dash-sub">What the policies of the past 21 months delivered, what they cost, and how the two compare.</p>
+    </div>
+  </div>
+
+  <section class="window" aria-label="Impact dashboard">
+    <div class="win-bar">
+      <div class="win-title" id="winTitle">Social impact <small id="winSub">Policy outcomes since January 2025</small></div>
+      <div class="tabs" role="tablist" aria-label="View">
+        <button role="tab" id="tab-social" aria-selected="false" aria-controls="panel" data-view="social">Social</button>
+        <button role="tab" id="tab-economic" aria-selected="false" aria-controls="panel" data-view="economic">Economic</button>
+        <button role="tab" id="tab-combined" aria-selected="true" aria-controls="panel" data-view="combined">Why it&rsquo;s worth it</button>
+      </div>
+    </div>
+    <div class="win-body" id="panel" role="tabpanel" aria-labelledby="tab-social"></div>
+  </section>
+
+  <div id="ticker" style="margin-top:16px"></div>
+  <div class="foot-note">
+    <span class="legend"><span><i class="sw pre"></i>Before Jan 20, 2025 · Biden administration (D)</span><span><i class="sw post"></i>Since Jan 20, 2025 · Trump administration (R)</span></span>
+    <span>Every tile opens its full sourcing.</span>
+    <span>Sources checked October 9, 2026.</span>
+  </div>
+</div></main>
+
+<div id="chrome-bottom"></div>
+
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="dTitle" aria-hidden="true">
+  <div class="d-head">
+    <div><div class="kicker" id="dKick"></div><div class="d-title" id="dTitle"></div></div>
+    <button class="d-close" id="dClose" type="button" aria-label="Close panel">&times;</button>
+  </div>
+  <div class="d-body" id="dBody"></div>
+</aside>
+
+<script src="data/reimpact-data.js"></script>
+<script src="assets/common.js"></script>
+<script>
+(function(){
+  var R=window.REIMPACT;
+  R.chrome('index.html');
+  R.intro(['Behind every number','is a life.']);
+  var NAVY='#0A2A52', MID='#5F84B8', SOFT='#9DB3D3', LINE='#DCE4EF', FAINT='#5C6773';
+  var PRE='#4A72B8', POST='url(#flag)', POSTEDGE='#0A2A52';
+  function edge(c){ return c===POST ? ' stroke="'+POSTEDGE+'" stroke-width="0.8"' : ''; }
+  function t(x,y,txt,anchor){ return '<text x="'+x+'" y="'+y+'" font-size="9"'+(anchor?' text-anchor="'+anchor+'"':'')+' fill="'+FAINT+'" font-family="Public Sans">'+txt+'</text>'; }
+
+  /* ---------- mini visuals (SVG strings, viewBox 240x46) ---------- */
+  function bars(vals, labels, colors, max, valLabels){
+    max = max || Math.max.apply(null, vals.map(Math.abs));
+    var n=vals.length, w=240/n, s='';
+    vals.forEach(function(v,i){
+      var h=Math.max(2, Math.abs(v)/max*(valLabels?20:28)), x=i*w+w*0.2, bw=w*0.6, c=colors[i];
+      s+='<rect x="'+x.toFixed(1)+'" y="'+(32-h).toFixed(1)+'" width="'+bw.toFixed(1)+'" height="'+h.toFixed(1)+'" fill="'+c+'"'+edge(c)+'/>';
+      s+=t((x+bw/2).toFixed(1),44,labels[i],'middle');
+      if(valLabels) s+='<text x="'+(x+bw/2).toFixed(1)+'" y="'+(30-h).toFixed(1)+'" font-size="9" font-weight="700" text-anchor="middle" fill="'+NAVY+'" font-family="Public Sans">'+valLabels[i]+'</text>';
+    });
+    return '<svg viewBox="0 0 240 46" aria-hidden="true">'+s+'</svg>';
+  }
+  function squares(total, filled, color, hatched){
+    var s='', size=9, gap=3, perRow=Math.floor(240/(size+gap));
+    for(var i=0;i<total;i++){
+      var x=(i%perRow)*(size+gap), y=Math.floor(i/perRow)*(size+gap)+4;
+      var fill = i<filled ? color : LINE;
+      if(hatched && i>=filled-hatched && i<filled) fill='url(#hatch)';
+      s+='<rect x="'+x+'" y="'+y+'" width="'+size+'" height="'+size+'" fill="'+fill+'"'+edge(fill)+'/>';
+    }
+    return '<svg viewBox="0 0 240 46" aria-hidden="true">'+s+'</svg>';
+  }
+  function progress(frac, label, color){
+    return '<svg viewBox="0 0 240 46" aria-hidden="true"><rect x="0" y="12" width="240" height="14" fill="'+LINE+'"/><rect x="0" y="12" width="'+(240*frac).toFixed(1)+'" height="14" fill="'+color+'"'+edge(color)+'/><line x1="239" y1="6" x2="239" y2="32" stroke="'+PRE+'" stroke-width="2"/>'+t(0,44,label)+'</svg>';
+  }
+  function timeline(la, lb, startColor){
+    return '<svg viewBox="0 0 240 46" aria-hidden="true"><rect x="8" y="15" width="224" height="6" fill="'+POST+'" stroke="'+POSTEDGE+'" stroke-width="0.6"/><circle cx="8" cy="18" r="6" fill="'+startColor+'"/><circle cx="232" cy="18" r="7" fill="'+POST+'" stroke="'+POSTEDGE+'" stroke-width="1.5"/>'+t(2,42,la)+t(238,42,lb,'end')+'</svg>';
+  }
+  function stacked(parts){
+    var tot=parts.reduce(function(a,p){return a+p[0];},0), x=0, s='';
+    parts.forEach(function(p){ var w=p[0]/tot*240; s+='<rect x="'+x.toFixed(1)+'" y="10" width="'+(w-3).toFixed(1)+'" height="16" fill="'+POST+'" stroke="'+POSTEDGE+'" stroke-width="0.8"/>'+t((x+2).toFixed(1),40,p[1]); x+=w; });
+    return '<svg viewBox="0 0 240 46" aria-hidden="true">'+s+'</svg>';
+  }
+  function rangeBar(lo, hi, max, l1, l2){
+    var a=lo/max*240, b=hi/max*240;
+    return '<svg viewBox="0 0 240 46" aria-hidden="true"><rect x="0" y="13" width="240" height="12" fill="'+LINE+'"/><rect x="'+a.toFixed(1)+'" y="13" width="'+(b-a).toFixed(1)+'" height="12" fill="'+POST+'" stroke="'+POSTEDGE+'" stroke-width="0.8"/>'+t(a.toFixed(1),42,l1)+t(Math.min(238,b).toFixed(1),42,l2,'end')+'</svg>';
+  }
+
+  /* ---------- sources ---------- */
+  var S={
+    cbp:['CBP — Southwest Land Border Encounters','https://www.cbp.gov/newsroom/stats/southwest-land-border-encounters'],
+    hhs:['House Homeland Security Committee — FY2025 Border Brief (CBP figures)','https://homeland.house.gov/wp-content/uploads/2025/11/Sep-25-Border-Brief.pdf'],
+    cs:['The Center Square — CBP data: lowest level since 1970 (FY2025 split by administration)','https://www.wfmz.com/news/cbp-data-shows-lowest-level-of-illegal-southwest-border-crossers-since-1970/article_7fd19088-56ef-57ec-aa2b-cf8583ccfce9.html'],
+    aug:['Report on DHS/CBP August 2026 release','https://tradersunion.com/news/financial-news/show/3360624-dhs-cbp-zero-border-releases/'],
+    ice:['ABC News — ICE removal statistics, July 2026','https://www.goodmorningamerica.com/news/story/ice-350000-individuals-removed-fiscal-year-2026-134948878'],
+    kff:['KFF — Implications of the Skrmetti ruling','https://www.kff.org/lgbtq/what-are-the-implications-of-the-skrmetti-ruling-for-minors-access-to-gender-affirming-care/'],
+    ncaa:['NPR — NCAA bars transgender athletes from women’s sports after Trump order','https://www.stlpr.org/npr/2025-02-06/ncaa-bars-transgender-athletes-from-womens-sports-after-trump-order'],
+    dei:['Pillsbury — Trump anti-DEI executive orders','https://pillsburylaw.com/en/news-and-insights/trump-anti-dei-executive-orders.html'],
+    ames:['Dechert — Supreme Court unanimously rejects heightened standard (Ames)','https://www.dechert.com/knowledge/onpoint/2025/6/supreme-court-unanimously-rejects-heightened-pleading-requiremen.html'],
+    ivy:['Ocean State Media/PBS — What is in the Ivy League deals','https://www.oceanstatemedia.org/education/2025-08-14/exactly-what-is-in-the-ivy-league-deals-with-the-trump-administration-and-how-they-compare'],
+    harv:['CNN — Trump seeks $1 billion from Harvard (Feb 2026)','https://kioncentralcoast.com/news/national-world/cnn-national/2026/02/03/trump-ups-demands-from-harvard-seeks-1-billion-settlement-after-months-of-strained-talks/'],
+    cpb:['Michigan Public/NPR — CPB says it is shutting down','https://www.michiganpublic.org/2025-08-01/corporation-for-public-broadcasting-says-its-shutting-down'],
+    bls:['BLS — Consumer Price Index','https://www.bls.gov/cpi/'],
+    cpiTable:['US Inflation Calculator — monthly CPI table (from BLS)','https://www.usinflationcalculator.com/inflation/current-inflation-rates/'],
+    may:['CBS/Sinclair — Inflation tops 4% in May 2026 as energy prices climb','https://kutv.com/news/nation-world/inflation-may-2026-energy-prices-gas-prices-cpi-consumer-price-index-federal-reserve-economy'],
+    jobs:['BLS — Employment Situation, September 2026','https://www.bls.gov/news.release/archives/empsit_10022026.htm'],
+    gdp:['BEA — GDP third estimate, Q2 2026','https://bea.gov/news/2026/gdp-third-estimate-industries-corporate-profits-state-gdp-and-state-personal-income-2nd'],
+    yale:['The Budget Lab at Yale — State of U.S. Tariffs (Apr 2, 2026)','https://budgetlab.yale.edu/research/state-us-tariffs-april-2-2026'],
+    hc24:['HHS-OIG \u2014 2024 national health care fraud enforcement action','https://oig.hhs.gov/newsroom/media-materials/2024-nationwide-health-care-fraud-enforcement-action'],
+    hc25:['DOJ 2025 takedown (summary)','https://www.americanlegalblogger.com/2025/07/doj-announces-record-breaking-national-health-care-fraud-takedown-against-324-defendants-with-over-14-6-billion-in-alleged-fraud/'],
+    hc26:['Inspectors General \u2014 2026 takedown release','https://www.ignet.gov/sites/default/files/files/Health_Care_Fraud_Takedown_6242026.pdf'],
+    gao:['ABC News on GAO review of DOGE savings (Aug 2026)','https://abc7news.com/story/doges-claim-110b-savings-was-vastly-inflated-riddled-errors-gao/19641452/'],
+    lau:['BLS \u2014 state unemployment rates, August 2026','https://www.bls.gov/web/laus/laumstrk.htm'],
+    ccj:['Council on Criminal Justice \u2014 crime trends, year-end 2025','https://counciloncj.org/crime-trends-in-u-s-cities-year-end-2025-update/'],
+    fbi24:['PBS NewsHour \u2014 FBI 2024 crime data','https://www.pbs.org/newshour/nation/murders-dropped-nearly-15-last-year-fbi-data-shows'],
+    dc:['Newsweek \u2014 D.C. crime one year after the federal surge (MPD data)','https://www.newsweek.com/did-trump-dc-takeover-cut-crime-what-one-year-data-shows-12304162'],
+    aaa:['AAA \u2014 national gas price, Oct 2026','https://gasprices.aaa.com/national-average-dips-following-record-setting-september/'],
+    ce:['BLS Consumer Expenditure Survey via Jalopnik \u2014 household gasoline spending','https://www.jalopnik.com/2224103/heres-how-much-average-us-household-spends-on-gas/'],
+    scotus:['Steptoe — Supreme Court strikes down IEEPA tariffs','https://www.steptoe.com/en/news-publications/global-trade-and-investment-law-blog/us-supreme-court-strikes-down-ieepa-tariffs.html']
+  };
+
+  /* ---------- tiles ---------- */
+  var SOCIAL=[
+    {id:'border',k:'Border',fig:'−83%',cap:'Daily Border Patrol apprehensions: Biden vs Trump months of FY2025',
+     viz:function(){return bars([1550,258],['Oct 1–Jan 19 · Biden','Jan 20–Sep 30 · Trump'],[PRE,POST],1600,['1,550/day','258/day']);},
+     title:'Border crossings collapsed',
+     body:['FY2025 straddled both administrations. Border Patrol made 172,026 Southwest border apprehensions in the 111 days before January 20, 2025, about 1,550 a day, and 65,539 in the 254 days after, about 258 a day: an 83% drop.','For the full fiscal year, CBP recorded 443,671 Southwest border encounters, down from 2,135,005 in FY2024. The decline has held: DHS reported 8,870 apprehensions in August 2026.'],
+     facts:[['Daily apprehensions, Biden months of FY2025','≈1,550'],['Daily apprehensions, Trump months of FY2025','≈258'],['FY2024 encounters','2,135,005'],['FY2025 encounters','443,671'],['August 2026 apprehensions','8,870']],
+     crit:'Encounters count events, not individuals, and repeat crossings inflated earlier totals. People who evade capture are not counted in any year.',
+     src:['cs','cbp','hhs','aug'],page:'immigration.html'},
+    {id:'releases',k:'Releases',fig:'0',cap:'Illegal immigrants released into the U.S. by Border Patrol*, 16 months running',
+     viz:function(){return squares(16,16,POST);},
+     title:'No one released into the country',
+     body:['DHS and CBP report that Border Patrol has released no one into the interior for 16 consecutive months through August 2026. Under the prior administration, people caught crossing were routinely released with a notice to appear in court at a later date.'],
+     facts:[['Border Patrol releases, each month since mid-2025','0'],['Consecutive months','16 (through Aug 2026)']],
+     crit:'*Release here means release with a notice to appear in court. The figure is reported by DHS.',
+     src:['aug'],page:'immigration.html'},
+    {id:'removals',k:'Removals',fig:'356,389',cap:'ICE removals in FY2026, as of July 2026',
+     viz:function(){return progress(356389/438421,'81% of the FY2013 record (grey line), 2½ months left',POST);},
+     title:'Removals on a record pace',
+     body:['ICE statistics showed 356,389 removals in FY2026 as of late July, with two and a half months left in the fiscal year. The record is 438,421, set in FY2013 under President Obama.'],
+     facts:[['FY2026 removals (to late July)','356,389'],['Record (FY2013)','438,421']],
+     crit:'Removals in absolute terms are near the Obama-era record but smaller as a share of the much larger unauthorized population, a point made even by some supporters of tougher enforcement.',
+     src:['ice'],page:'immigration.html'},
+    {id:'minors',k:'Minors',fig:'27',cap:'States that ban medical gender transition for minors',
+     viz:function(){return squares(50,27,NAVY,2);},
+     title:'Protections for minors upheld',
+     body:['In United States v. Skrmetti (June 18, 2025), the Supreme Court upheld Tennessee’s ban 6–3. By June 2025, 27 states had enacted bans; 25 are in effect, while Montana’s and Arkansas’s are blocked by court order (hatched).','These are state laws, most passed before 2025, so this chart is not split by administration.'],
+     facts:[['States with bans','27'],['In effect','25'],['Skrmetti vote','6–3']],
+     crit:'England, Sweden and Finland restricted these treatments after reviews, including the UK Cass Review, found weak evidence for them. Major U.S. medical associations still oppose the bans.',
+     src:['kff'],page:'dei.html'},
+    {id:'sports',k:'Women’s sports',fig:'1 day',cap:'Time for the NCAA to change its policy after the executive order',
+     viz:function(){return timeline('Feb 5, 2025 · order signed','Feb 6 · NCAA policy',POST);},
+     title:'Women’s sports for women',
+     body:['President Trump signed the executive order on women’s sports on February 5, 2025. The next day, the NCAA restricted competition in women’s categories to athletes assigned female at birth.'],
+     facts:[['Executive order','Feb 5, 2025'],['NCAA policy change','Feb 6, 2025'],['NCAA athletes covered','500,000+']],
+     crit:'The NCAA president had put the number of transgender athletes at about 10 out of more than 500,000. Opponents say that is too few to matter; for the women who lost a race, a podium or a roster spot, it was not.',
+     src:['ncaa'],page:'dei.html'},
+    {id:'dei',k:'DEI',fig:'Ended',cap:'Federal DEI programs shut down and contractor racial preferences revoked',
+     viz:function(){return timeline('Jan 20, 2025 \u00b7 DEI programs ended','Jan 21 \u00b7 preferences revoked',POST);},
+     title:'DEI ended in the federal government',
+     body:['Executive Order 14151 (January 20, 2025) shut down DEI programs across the federal government. Executive Order 14173 (January 21, 2025) ended racial preferences in federal contracting by revoking the 1965 order that required them.','In Ames v. Ohio (June 2025), the Supreme Court ruled 9\u20130 that majority-group employees face the same legal standard as anyone else when claiming discrimination.'],
+     facts:[['EO 14151: federal DEI programs ended','Jan 20, 2025'],['EO 14173: contractor preferences revoked','Jan 21, 2025'],['Ames v. Ohio','9\u20130']],
+     crit:'Opponents argue the orders leave contractors unsure what is still allowed; parts of them are being litigated.',
+     src:['dei','ames'],page:'dei.html'},
+    {id:'univ',k:'Education',fig:'$250M',cap:'Paid by Columbia and Brown to restore federal funding',
+     viz:function(){return stacked([[200,'Columbia $200M+'],[50,'Brown $50M']]);},
+     title:'Universities held to account',
+     body:['In July 2025, Columbia agreed to pay more than $200 million and Brown $50 million, with campus reforms, to restore withheld federal funding. Harvard has not settled; in February 2026 the administration raised its demand to $1 billion.'],
+     facts:[['Columbia','$200M+'],['Brown','$50M'],['Harvard','Unsettled · $1B sought']],
+     crit:'The universities call the deals pressure on academic independence. The administration\u2019s answer: federal money comes with civil-rights obligations these schools failed to meet.',
+     src:['ivy','harv'],page:'academia.html'},
+    {id:'crime',k:'Crime',fig:'\u221221%',cap:'Homicides in large U.S. cities, 2025 vs 2024',
+     viz:function(){return bars([100,79],['2024','2025'],[PRE,POST],110,['100','79']);},
+     title:'Homicide fell to a record low pace',
+     body:['Homicides fell 21% in 2025 across 35 large cities tracked by the Council on Criminal Justice; robbery fell 23%, carjacking 43% and car theft 27%. If the national figure holds, 2025\u2019s homicide rate (about 4.0 per 100,000) would be the lowest since records began in 1900.','In Washington, D.C., after the August 2025 federal surge, homicides were down 31% year to date by August 2026.'],
+     facts:[['Homicide, 2025 vs 2024 (35 cities)','\u221221%'],['Robbery','\u221223%'],['Carjacking','\u221243%'],['D.C. homicides, 2026 YTD','\u221231%']],
+     crit:'Crime was already falling: FBI data show murder down nearly 15% in 2024. D.C. violent crime overall was up 3% in 2026 to date, and researchers say the surge\u2019s effect is hard to separate from the existing trend.',
+     src:['ccj','fbi24','dc'],page:'crime.html'}
+  ];
+
+  var ECON=[
+    {id:'cpi',k:'Inflation',fig:'3.4%',cost:true,cap:'CPI, 12 months to August 2026',
+     viz:function(){return bars([2.9,2.6,3.4],['2024 avg','2025 avg','Aug 2026'],[PRE,POST,POST],4,['2.9%','2.6%','3.4%']);},
+     title:'Inflation fell, then rose',
+     body:['Consumer prices rose 2.9% on average in 2024 and 2.6% in 2025. In 2026 inflation climbed, peaking at 4.2% in May, the first reading above 4% in three years, and stood at 3.4% in the 12 months to August.'],
+     facts:[['2024 average','2.9%'],['January 2025','3.0%'],['2025 average','2.6%'],['Peak (May 2026)','4.2%'],['August 2026','3.4%']],
+     crit:'October 2025 has no reading because of the federal funding lapse. The 2026 rise came mostly from energy; see the next tile.',
+     src:['bls','cpiTable','may']},
+    {id:'fraud',k:'Fraud',fig:'455',cap:'Charged in the 2026 national health care fraud takedown, a record',
+     viz:function(){return bars([193,324,455],['2024','2025','2026'],[PRE,POST,POST],480,['193','324','455']);},
+     title:'Record fraud prosecutions',
+     body:['The 2026 National Health Care Fraud Takedown charged 455 defendants, including 90 doctors and other licensed professionals, over more than $6.5 billion in false claims. The 2025 takedown charged 324 over $14.6 billion in intended loss, more than double the previous record. The last takedown before the administration change, in 2024, charged 193 over $2.75 billion.'],
+     facts:[['2024 defendants · false claims','193 · $2.75B'],['2025 defendants · intended loss','324 · $14.6B'],['2026 defendants · false claims','455 · $6.5B'],['CMS fraudulent claims prevented (2025)','$4B+']],
+     crit:'Takedowns bundle cases built over years, so a given year reflects investigations that began earlier. Separately, GAO found DOGE could not support most of its $110 billion in claimed savings.',
+     src:['hc24','hc25','hc26','gao'],page:'economy.html'},
+    {id:'tariff',k:'Tariffs',fig:'11.0%',cost:true,cap:'Average effective tariff rate, April 2026',
+     viz:function(){return progress(11/20,'Highest since 1943, excluding 2025',POST);},
+     title:'Highest tariffs in 80 years',
+     body:['The Supreme Court struck down the IEEPA tariffs 6–3 on February 20, 2026. The administration replaced them with a temporary 10% tariff under Section 122 of the Trade Act, which ran 150 days.','The Budget Lab at Yale put the average effective rate at 11.0% in April 2026, the highest since 1943 excluding 2025.'],
+     facts:[['Effective rate (Apr 2026)','11.0%'],['If Section 122 lapses','8.2%'],['IEEPA ruling','Feb 20, 2026 · 6–3']],
+     crit:'Rates have moved repeatedly; check the Budget Lab’s tracker for the current figure.',
+     src:['yale','scotus']},
+    {id:'house',k:'Total cost',fig:'$1,573\u2013$2,261',cost:true,cap:'Added cost per household, per year: tariffs plus higher gasoline',
+     viz:function(){return bars([650,1338,923],['Tariffs (low)','Tariffs (high)','Gasoline'],[POST,POST,POST],1500,['$650','$1,338','$923']);},
+     title:'What it costs a household each year',
+     body:['Adding up the two biggest pocketbook costs gives roughly $1,573 to $2,261 per household per year, about $4 to $6 a day.','Tariffs: the Budget Lab at Yale estimates $650\u2013$1,338 a year, depending on whether temporary tariffs are extended. Gasoline: the national average is $4.37 a gallon, 38% above a year ago; on the $2,411 the average household spent on gas in 2024, that is about $923 more a year.'],
+     facts:[['Tariffs per household per year','$650\u2013$1,338'],['Extra gasoline per household per year','\u2248$923'],['Total per year','$1,573\u2013$2,261'],['Per day','\u2248$4\u2013$6']],
+     crit:'This is our estimate, combining two sources. It assumes households buy the same amount of gas; much of the 2026 gas spike came from disrupted shipments through the Strait of Hormuz rather than domestic policy.',
+     src:['yale','aaa','ce']},
+    {id:'unemp',k:'Unemployment',fig:'4.2%',cost:true,cap:'September 2026, up from 4.0% in January 2025',
+     viz:function(){return bars([4.0,4.2],['Jan 2025','Sep 2026'],[PRE,POST],5,['4.0%','4.2%']);},
+     title:'Unemployment edged up',
+     body:['The unemployment rate was 4.2% in September 2026, about 7.1 million people, up from 4.0% in January 2025.'],
+     facts:[['January 2025','4.0%'],['September 2026','4.2%'],['Unemployed (Sep 2026)','≈7.1 million']],
+     crit:'4.2% remains low by historical standards.',
+     src:['jobs']},
+    {id:'jobs',k:'Jobs',fig:'+29K',cap:'Jobs added in September 2026; the economy is still adding jobs',
+     viz:function(){return bars([10,133,29],['Jul (\u221210K)','Aug','Sep'],[POST,POST,POST],140);},
+     title:'Still adding jobs',
+     body:['Employers added 29,000 jobs in September 2026 and 133,000 in August. July was revised to a loss of 10,000.','With far fewer new arrivals entering the labor force, the number of jobs needed each month to keep unemployment steady is lower than it used to be.'],
+     facts:[['July (revised)','\u221210,000'],['August (revised)','+133,000'],['September','+29,000']],
+     crit:'Hiring has slowed sharply, and unemployment rose from 4.0% to 4.2% since January 2025.',
+     src:['jobs']},
+    {id:'gdp',k:'Growth',fig:'2.2%',cap:'Real GDP growth, Q2 2026 (annual rate)',
+     viz:function(){return bars([2.5,2.2],['Q1 2026','Q2 2026'],[POST,POST],3,['2.5%','2.2%']);},
+     title:'The economy kept growing',
+     body:['Real GDP grew at a 2.2% annual rate in Q2 2026, after a revised 2.5% in Q1, per the Bureau of Economic Analysis.'],
+     facts:[['Q1 2026 (revised)','2.5%'],['Q2 2026 (third estimate)','2.2%']],
+     crit:'Growth has been supported in part by AI-related investment.',
+     src:['gdp']},
+    {id:'gas',k:'Energy',fig:'+50%',cost:true,cap:'Gasoline prices, January to May 2026',
+     viz:function(){return bars([100,150],['Jan 2026','May 2026'],[POST,POST],160,['100','150']);},
+     title:'An energy shock behind the spike',
+     body:['Gasoline rose about 50% between January and May 2026 amid disrupted oil shipments through the Strait of Hormuz, and rose 7% in May alone. This was the largest single driver of the 2026 inflation spike.'],
+     facts:[['Gasoline, Jan–May 2026','≈+50%'],['May 2026 alone','+7%']],
+     crit:'Energy prices respond to foreign-policy decisions too, so not all of the shock is outside government control.',
+     src:['may']}
+  ];
+
+  var EXTRA=[
+    {id:'core',k:'Core inflation',fig:'2.9%',cost:true,cap:'Excluding food and energy, May 2026 peak month',
+     viz:function(){return bars([4.2,2.9],['All items','Core'],[POST,POST],4.6,['4.2%','2.9%']);},
+     title:'Energy drove the spike',
+     body:['In May 2026, when headline inflation hit 4.2%, core inflation (excluding food and energy) was 2.9%. Gasoline prices had risen about 50% since January amid disrupted oil shipments through the Strait of Hormuz.','Analysts also cite tariffs and heavy spending on AI infrastructure as contributors.'],
+     facts:[['Headline, May 2026','4.2%'],['Core, May 2026','2.9%'],['Gasoline since January (as of May)','≈+50%']],
+     crit:'Core inflation near 3% is still above the Federal Reserve’s 2% target, so not all of the rise is energy.',
+     src:['may']}
+  ];
+  var ALL={}; SOCIAL.concat(ECON,EXTRA).forEach(function(x){ALL[x.id]=x;});
+
+  /* ---------- rendering ---------- */
+  var panel=document.getElementById('panel');
+  function geoView(x){
+    var g=R.geo(); if(g==='US') return x;
+    var v=Object.assign({},x), name=R.STATES[g], p=R.policy(g);
+    if(x.id==='unemp'){
+      var r=R.latest('unemployment_rate',g), us=4.2;
+      if(r){ v.fig=r.value.toFixed(1)+'%'; v.cap=name+', August 2026 (U.S.: 4.2% in Sep)';
+        v.viz=function(){return bars([us,r.value],['U.S.',g],[POST,POST],6,['4.2%',r.value.toFixed(1)+'%']);};
+        v.facts=x.facts.concat([[name+' (Aug 2026, preliminary)',r.value.toFixed(1)+'%']]); v.src=x.src.concat(['lau']); v.state=true; }
+    } else if(x.id==='minors' && p){
+      var st=p.youth_gender_law==='yes' ? (p.youth_gender_status.indexOf('enjoined')>-1?'Blocked':p.youth_gender_status==='surgery only'?'Partial':'Yes') : 'No';
+      v.fig=st; v.cap=name+(p.youth_gender_law==='yes'?': law limiting medical transition for minors, '+p.youth_gender_status:': no state law limiting medical transition for minors'); v.state=true;
+      v.facts=x.facts.concat([[name,p.youth_gender_law==='yes'?p.youth_gender_status:'No law']]);
+    } else if(x.id==='dei' && p){
+      if(p.higher_ed_dei==='no'){ v.fig='None'; v.cap=name+': no state anti-DEI law for public colleges (May 2025 tracker)'; }
+      else { v.fig=p.higher_ed_dei_measure.split(' / ')[0]; v.cap=name+': anti-DEI '+(p.higher_ed_dei==='executive order'?'executive order':'law')+' for public colleges'+(p.higher_ed_dei_year?' ('+p.higher_ed_dei_year+')':''); }
+      v.facts=x.facts.concat([[name,p.higher_ed_dei==='no'?'No state measure':p.higher_ed_dei_measure]]); v.state=true;
+    } else { v.national=true; }
+    return v;
+  }
+  function tileHTML(x){
+    x=geoView(x);
+    var tag = x.state ? R.badge(true,R.STATES[R.geo()]) : x.national ? R.badge(false,'National') : '';
+    return '<button type="button" class="tile" data-id="'+x.id+'" aria-label="'+x.k+': '+x.fig+'. '+x.cap+'. Open details">'+
+      '<span class="t-more" aria-hidden="true">Details ›</span>'+
+      '<span class="t-k">'+x.k+(x.cost?'<span class="t-cost">Cost</span>':'')+' '+tag+'</span><span class="t-fig">'+x.fig+'</span><span class="t-cap">'+x.cap+'</span>'+
+      '<span class="t-viz">'+x.viz()+'</span></button>';
+  }
+  function renderGrid(list){ panel.innerHTML='<div class="grid">'+list.map(tileHTML).join('')+'</div>'; }
+
+  function renderCombined(){
+    var costs=[['house','Total cost / household / year','','$1,573\u2013$2,261'],['cpi','Inflation','2.9%','3.4%'],['unemp','Unemployment','4.0%','4.2%'],['tariff','Average tariff rate','','11.0%']];
+    var gains=[['border','Border apprehensions / day','1,550','258'],['releases','Illegal immigrants released into U.S.*','Routine','0'],['fraud','Health care fraud defendants charged','193','455'],['fraud','Fraud alleged in national takedowns','$2.75B','$14.6B'],['crime','Big-city homicides, 2025','','\u221221%'],['removals','ICE deportations, FY2026 to July','','356,389'],['minors','States protecting minors','','27'],['sports','NCAA women\u2019s events','Open','Women only'],['dei','Federal DEI programs','In place','Ended']];
+    function rows(arr){ return arr.map(function(r){
+      var before = r[2] ? '<span class="bef" title="Before Jan 20, 2025">'+r[2]+'</span><span class="arr" aria-hidden="true">→</span>' : '';
+      return '<button type="button" class="lrow" data-id="'+r[0]+'" aria-label="'+r[1]+(r[2]?': before '+r[2]+', now '+r[3]:': '+r[3])+'"><span class="lab">'+r[1]+'</span><span class="ba">'+before+'<i class="flagchip" aria-hidden="true"></i><span class="val">'+r[3]+'</span></span></button>'; }).join(''); }
+    panel.innerHTML=
+      '<div class="ledger">'+
+        '<div class="col costs"><h3>What it cost</h3>'+rows(costs)+'</div>'+
+        '<div class="col gains"><h3>What it delivered</h3>'+rows(gains)+'<p style="font-size:12px;color:var(--faint);margin:0;padding:10px 16px;border-top:1px solid var(--line)">*Released by Border Patrol with a notice to appear in court. Zero for 16 straight months through August 2026, per DHS.</p></div>'+
+        '<div class="verdict">'+
+          '<div style="font-family:Merriweather,Georgia,serif;font-weight:900;font-size:28px;line-height:1.2;color:#fff">Why the sacrifice is worth it</div>'+
+          '<div class="big">About $4 to $6 a day per household.</div>'+
+          '<p>The economic cost is real and a little higher than before: roughly $1,573\u2013$2,261 per household per year from tariffs and record gasoline prices. Inflation is 3.4%, up from 2.9% in 2024.</p>'+
+          '<p>What it bought: border apprehensions down 83% a day, zero releases for 16 months, big-city homicides down 21%, record fraud prosecutions, and minors and women\u2019s sports protected in law.</p>'+
+          '<p>The costs can shrink as tariffs are renegotiated and energy prices settle. The gains build on each other: every year with a secure border and fewer killings adds to the last.</p>'+
+'<p class="note">This is our argument, not a measured result. Whether the trade is worth it is a judgment each reader makes.</p>'+
+          '<button type="button" class="btn-line" data-id="__crit">The other side’s argument ›</button>'+
+        '</div>'+
+        
+      '</div>';
+  }
+
+  var VIEWS={
+    social:{title:'IMPACT \u00b7 Social',sub:'Policy outcomes since January 2025',render:function(){renderGrid(SOCIAL);}},
+    economic:{title:'IMPACT \u00b7 Economic',sub:'Prices, jobs and growth',render:function(){renderGrid(ECON);}},
+    combined:{title:'IMPACT \u00b7 Why it\u2019s worth it',sub:'What it cost each household against what it delivered',render:renderCombined}
+  };
+  function setView(v){
+    document.querySelectorAll('.tabs button').forEach(function(b){ var on=b.getAttribute('data-view')===v; b.setAttribute('aria-selected',on?'true':'false'); b.tabIndex=on?0:-1; });
+    panel.setAttribute('aria-labelledby','tab-'+v);
+    document.getElementById('winTitle').firstChild.nodeValue=VIEWS[v].title+' ';
+    document.getElementById('winSub').textContent=VIEWS[v].sub;
+    VIEWS[v].render();
+    try{ history.replaceState(null,'','#'+v); }catch(e){}
+  }
+  var tabBtns=[].slice.call(document.querySelectorAll('.tabs button'));
+  tabBtns.forEach(function(b,i){
+    b.addEventListener('click',function(){ setView(b.getAttribute('data-view')); });
+    b.addEventListener('keydown',function(e){
+      if(e.key==='ArrowRight'||e.key==='ArrowLeft'){ var n=tabBtns[(i+(e.key==='ArrowRight'?1:tabBtns.length-1))%tabBtns.length]; n.focus(); n.click(); e.preventDefault(); }
+    });
+  });
+  window.addEventListener('hashchange',function(){ var h=location.hash.replace('#',''); if(VIEWS[h]) setView(h); });
+
+  /* ---------- drawer ---------- */
+  var drawer=document.getElementById('drawer'), scrim=document.getElementById('scrim'), lastFocus=null;
+  function esc(x){ return String(x).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
+  function srcList(keys){ return '<div class="d-src"><b>Sources</b><ul>'+keys.map(function(k){return '<li><a href="'+S[k][1]+'" target="_blank" rel="noopener">'+esc(S[k][0])+'</a></li>';}).join('')+'</ul></div>'; }
+  function openDrawer(id){
+    var body=document.getElementById('dBody'), html='';
+    if(id==='__crit'){
+      document.getElementById('dKick').textContent='Context';
+      document.getElementById('dTitle').textContent='The other side’s argument';
+      html='<p>The two columns are not one trade. Tariffs are economic policy; the border, gender and DEI changes came through enforcement, courts and executive orders, and would not get cheaper if tariffs were dropped.</p>'+
+           '<p>Hiring has slowed sharply: 29,000 jobs in September 2026, with July revised to a loss. Unemployment rose from 4.0% to 4.2%.</p>'+
+           '<p>Tariff costs fall hardest on lower-income households, for whom $1,000+ a year is a larger share of income than the average suggests.</p>'+
+           '<p>Core inflation of 2.9% is still above the Federal Reserve’s 2% target, so the rise is not only energy.</p>'+srcList(['jobs','yale','may']);
+    } else {
+      var x=geoView(ALL[id]);
+      document.getElementById('dKick').textContent=x.k+(x.cost?' · Cost':'');
+      document.getElementById('dTitle').textContent=x.title;
+      html='<div class="d-fig">'+esc(x.fig)+'</div><div style="color:var(--muted);margin-top:6px">'+esc(x.cap)+'</div>';
+      html+='<div class="t-viz" style="height:auto;margin-top:14px">'+x.viz()+'</div>';
+      x.body.forEach(function(p){ html+='<p>'+esc(p)+'</p>'; });
+      html+='<ul class="d-facts">'+x.facts.map(function(f){return '<li><span>'+esc(f[0])+'</span><b>'+esc(f[1])+'</b></li>';}).join('')+'</ul>';
+      if(x.crit) html+='<div class="d-crit"><b>Context:</b> '+esc(x.crit)+'</div>';
+      html+=srcList(x.src);
+      if(x.page) html+='<a class="d-page" href="'+x.page+'">Full section ›</a>';
+    }
+    body.innerHTML=html; body.scrollTop=0;
+    lastFocus=document.activeElement;
+    drawer.classList.add('open'); scrim.classList.add('open'); drawer.setAttribute('aria-hidden','false');
+    document.getElementById('dClose').focus();
+  }
+  function closeDrawer(){
+    drawer.classList.remove('open'); scrim.classList.remove('open'); drawer.setAttribute('aria-hidden','true');
+    if(lastFocus) lastFocus.focus();
+  }
+  panel.addEventListener('click',function(e){ var el=e.target.closest('[data-id]'); if(el) openDrawer(el.getAttribute('data-id')); });
+  document.getElementById('dClose').addEventListener('click',closeDrawer);
+  scrim.addEventListener('click',closeDrawer);
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape'&&drawer.classList.contains('open')) closeDrawer(); });
+
+  var start=(location.hash||'').replace('#',''), cur=VIEWS[start]?start:'combined';
+  var _set=setView; setView=function(v){ cur=v; _set(v); };
+  R.onGeo(function(){ setView(cur); });
+  R.ticker(document.getElementById('ticker'));
+})();
+</script>
+</body>
+</html>

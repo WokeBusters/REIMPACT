@@ -1,0 +1,481 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Immigration — REIMPACT</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700;800&family=Merriweather:wght@400;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+:root{
+  --navy:#0A2A52; --navy-deep:#0B1E36; --blue:#205493; --line:#DCE4EF;
+  --tint:#F1F4F8; --tint2:#F7F9FB; --ink:#1B1F24; --muted:#3D4551; --faint:#5C6773;
+  --red:#B50909; --white:#FFFFFF;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--white);color:var(--ink);font-family:'Public Sans',system-ui,sans-serif;line-height:1.5}
+a{color:var(--blue)} a:hover{color:var(--navy)}
+.wrap{max-width:1200px;margin:0 auto}
+.pad{padding-left:32px;padding-right:32px}
+@media (max-width:600px){.pad{padding-left:16px;padding-right:16px}}
+.serif{font-family:'Merriweather',Georgia,serif}
+.kicker{font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+
+section.block{padding-top:64px;padding-bottom:64px;border-bottom:1px solid var(--line)}
+h2{font-family:'Merriweather',Georgia,serif;font-size:34px;line-height:1.2;margin:0 0 10px;color:var(--navy)}
+.lede{margin:0 0 28px;font-size:17px;color:var(--muted);max-width:760px}
+
+/* hero */
+.hero{padding-top:80px;padding-bottom:64px}
+.hero-row{display:flex;flex-wrap:wrap;align-items:flex-end;gap:24px 48px;margin-top:20px}
+.hero-fig{font-family:'Merriweather',Georgia,serif;font-weight:900;font-size:clamp(72px,11vw,128px);line-height:.95;color:var(--red)}
+.hero-text{flex:1 1 360px;max-width:540px;font-size:20px}
+.hero-wrap{display:flex;flex-wrap:wrap;gap:28px;align-items:flex-start}
+.hero-main{flex:1 1 560px}
+.scomp{flex:0 1 340px;border:1px solid var(--line);border-top:4px solid var(--red);padding:16px 18px;background:#fff}
+.scomp[hidden]{display:none}
+.scomp .big{font-family:'Merriweather',Georgia,serif;font-weight:900;font-size:44px;line-height:1.05;color:var(--navy);margin-top:6px}
+.scomp p{margin:6px 0 0;font-size:14px;color:var(--muted)}
+.scomp .mini{max-width:300px;margin-top:12px}
+.scomp .mini.usmap{gap:2px}
+.scomp .mini.usmap button{font-size:8px;cursor:default}
+.people{display:flex;flex-wrap:wrap;gap:2px 1px;margin-top:12px}
+.people svg{width:9px;height:18px;display:block}
+.pkey{display:flex;gap:14px;font-size:12px;color:var(--faint);margin-top:6px}
+.pkey i{display:inline-block;width:8px;height:14px;margin-right:5px;vertical-align:-2px}
+.tl{margin-top:8px}
+.tl-head{display:flex;flex-wrap:wrap;align-items:flex-end;gap:12px 28px;margin-bottom:14px}
+.tl-year{font-family:'Merriweather',Georgia,serif;font-weight:900;font-size:64px;line-height:1;color:var(--navy);font-variant-numeric:tabular-nums}
+.tl-total{font-size:16px;color:var(--muted)}
+.tl-adm{display:inline-block;padding:3px 10px;font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#fff}
+.tl-ctrl{display:flex;gap:8px;align-items:center;margin-left:auto}
+.tl-ctrl button{background:var(--navy);color:#fff;border:0;font:700 14px 'Public Sans',sans-serif;padding:10px 16px;min-height:44px;cursor:pointer;border-radius:3px}
+.tl-ctrl input{width:220px}
+.tl-bars{position:relative;height:calc(5 * 34px)}
+.tl-row{position:absolute;left:0;right:0;height:30px;display:grid;grid-template-columns:150px 1fr 90px;align-items:center;gap:10px;transition:transform .6s ease}
+.tl-row .nm{font-size:14px;font-weight:600;text-align:right}
+.tl-row .bx{height:22px;background:#EEF2F7;position:relative}
+.tl-row .bx i{position:absolute;left:0;top:0;bottom:0;transition:width .6s ease}
+.tl-row b{font-variant-numeric:tabular-nums;font-size:14px}
+@media (max-width:700px){.tl-row{grid-template-columns:100px 1fr 70px}.tl-year{font-size:44px}}
+@media (prefers-reduced-motion:reduce){.tl-row,.tl-row .bx i{transition:none}}
+.fillbox{display:flex;flex-wrap:wrap;gap:4px;margin-top:12px}
+.fillbox span{width:44px;height:44px;border:1px solid var(--navy);position:relative;background:#fff;overflow:hidden}
+.fillbox span i{position:absolute;left:0;bottom:0;right:0;background:#4A72B8}
+
+/* dark people bands */
+.band{background:var(--navy);color:#fff}
+.band h2{color:#fff}
+.band .lede{color:#C9D3E0}
+.legend{display:flex;flex-wrap:wrap;gap:8px 24px;margin-bottom:18px;font-size:14px;color:#C9D3E0}
+.legend span.sw{display:inline-block;width:10px;height:18px;margin-right:8px;vertical-align:-4px}
+.crowd{display:flex;flex-wrap:wrap;gap:3px 2px;padding:24px;background:rgba(255,255,255,.04);border:1px solid #2E4A70}
+.crowd svg{width:9px;height:18px;display:block}
+.crowd.small svg{width:7px;height:14px}
+.crowd svg.hide{opacity:0}
+.crowd svg{transition:opacity .25s ease}
+.band-foot{margin-top:12px;font-size:14px;color:#C9D3E0}
+.counter{font-family:'Merriweather',Georgia,serif;font-weight:900;font-size:clamp(56px,8vw,96px);line-height:1;color:#fff;font-variant-numeric:tabular-nums}
+.lgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:#2E4A70;border:1px solid #2E4A70;margin-top:8px}
+@media (max-width:900px){.lgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.lgrid{grid-template-columns:1fr}}
+.lcell{background:var(--navy);padding:22px 22px 18px}
+.lcell .n{font-family:'Merriweather',Georgia,serif;font-weight:900;font-size:clamp(40px,5vw,60px);line-height:1;color:#fff}
+.lcell .l{font-size:16px;color:#DCE4EF;margin-top:10px}
+.lcell .s{font-size:12px;color:#9DB3D3;margin-top:10px}
+.lcell .s a{color:#9DB3D3}
+.counter-row{display:flex;flex-wrap:wrap;align-items:flex-end;gap:12px 32px;margin-bottom:28px}
+.counter-cap{font-size:18px;color:#C9D3E0;max-width:520px}
+.group-label{font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#9DB3D3;margin:24px 0 10px}
+
+/* bars */
+.bars{display:flex;flex-direction:column;gap:18px}
+.bar-row{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.bar-lab{width:72px;font-weight:700;color:var(--navy)}
+.bar-track{flex:1 1 400px;height:40px;background:#EEF2F7;position:relative}
+.bar-fill{position:absolute;left:0;top:0;bottom:0;transition:width .6s ease}
+.bar-val{width:130px;text-align:right;font-weight:700;font-size:18px;font-variant-numeric:tabular-nums}
+.axis{display:flex;justify-content:space-between;margin:8px 146px 0 88px;font-size:12px;color:var(--faint)}
+@media (max-width:700px){.axis{display:none}.bar-val{width:auto;text-align:left}}
+.src-btn{margin-top:28px;background:none;border:1px solid var(--blue);color:var(--blue);font:600 14px 'Public Sans',sans-serif;padding:10px 16px;min-height:44px;cursor:pointer}
+.src{margin-top:16px;padding:20px 24px;background:var(--tint);border-left:4px solid var(--blue);font-size:15px;line-height:1.6;max-width:860px}
+.src[hidden]{display:none}
+
+/* split */
+.split{display:flex;flex-wrap:wrap;gap:32px}
+.rate{flex:1 1 420px;background:var(--navy);color:#fff;padding:40px}
+.rate .big{font-family:'Merriweather',Georgia,serif;font-weight:900;font-size:76px;line-height:1;margin-top:16px}
+.rate .mid{font-family:'Merriweather',Georgia,serif;font-weight:700;font-size:40px;margin-top:10px}
+.rate hr{border:0;height:1px;background:#2E4A70;margin:28px 0}
+.panel{flex:1 1 420px;padding:8px 0}
+.panel h3{font-family:'Merriweather',Georgia,serif;font-size:26px;margin:0 0 8px;color:var(--navy)}
+.prow{margin-bottom:16px}
+.prow .top{display:flex;justify-content:space-between;font-size:15px;margin-bottom:6px;gap:12px}
+.prow .trk{height:14px;background:#EEF2F7}
+.prow .fil{height:14px;background:var(--blue)}
+
+/* case files */
+.cases{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:24px}
+.case{border:1px solid var(--line);background:#fff;display:flex;flex-direction:column}
+.case .photo{aspect-ratio:4/3;background:#E4E9F0;display:flex;align-items:center;justify-content:center;color:var(--faint);font-size:13px;filter:grayscale(1)}
+.case .body{padding:24px;display:flex;flex-direction:column;gap:6px;flex:1}
+.case .name{font-family:'Merriweather',Georgia,serif;font-weight:900;font-size:24px;color:var(--navy)}
+.case .meta{font-size:14px;color:var(--faint)}
+.case p{margin:8px 0 0;font-size:16px}
+.case .tag{margin-top:auto;padding-top:16px;font-size:13px;color:var(--faint)}
+.case .tag a{font-weight:600}
+
+/* critics */
+.critic{flex:1 1 520px;border:1px solid var(--line);padding:32px}
+.critic p{font-size:17px;line-height:1.6;margin:12px 0 0}
+
+@media (prefers-reduced-motion:reduce){.crowd svg,.bar-fill{transition:none}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs><pattern id="flagSm" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="#FFFFFF"/><rect width="2" height="6" fill="#B22234"/><rect x="3" width="2" height="6" fill="#3C3B6E"/></pattern></defs>
+  <symbol id="person" viewBox="0 0 10 20">
+    <circle cx="5" cy="3.2" r="2.7"/>
+    <path d="M1.4 8.2 Q1.4 6.6 3 6.6 H7 Q8.6 6.6 8.6 8.2 V13 H7.2 V20 H2.8 V13 H1.4 Z"/>
+  </symbol>
+</svg>
+
+<div id="chrome-top"></div>
+
+<main id="immigration">
+  <section class="hero pad" style="border-bottom:1px solid var(--line)"><div class="wrap">
+    <div class="hero-wrap"><div class="hero-main">
+    <div class="kicker" data-f="kicker"></div><div id="geoNote" style="margin-top:8px"></div>
+    <div class="hero-row">
+      <div class="hero-fig" data-f="heroFigure"></div>
+      <div class="hero-text" data-f="heroText"></div>
+    </div>
+    </div>
+    <aside class="scomp" id="scomp" hidden aria-live="polite"></aside>
+    </div>
+  </div></section>
+
+
+
+  <section class="block band pad"><div class="wrap">
+    <h2>Every figure is 10,000 people</h2>
+    <p class="lede" data-f="crowdIntro"></p>
+    <div class="legend" id="crowdLegend"></div>
+    <div class="crowd" id="crowd" role="img"></div>
+    <div class="band-foot" id="crowdFoot"></div>
+  </div></section>
+
+  <section class="block pad" hidden><div class="wrap">
+    <h2>Year by year, on one scale</h2>
+    <p class="lede">Southwest border encounters recorded by U.S. Customs and Border Protection in each fiscal year, all on one scale starting at zero. Blue is the Biden administration; stripes are the Trump administration. FY2025 began under Biden in October 2024, so its bar is split at January 20.</p>
+    <div class="bars" id="bars"></div>
+    <div class="axis"><span>0</span><span>1.25M</span><span>2.5M</span></div>
+    <button type="button" class="src-btn" aria-expanded="false" aria-controls="srcA">Source &amp; method</button>
+    <div class="src" id="srcA" hidden>
+      <div style="font-weight:700;margin-bottom:6px" data-f="sourceName"></div>
+      <div data-f="method"></div>
+      <div style="margin-top:8px"><a id="srcLink" href="#"></a></div>
+    </div>
+  </div></section>
+
+  <section class="block pad"><div class="wrap split">
+    <div class="rate">
+      <div class="kicker" style="color:#9DB3D3">At the peak</div>
+      <div class="big" data-f="ratePeak"></div>
+      <div style="font-size:18px;margin-top:12px" data-f="ratePeakText"></div>
+      <div style="font-size:13px;margin-top:24px;color:#9DB3D3">Average interval: seconds in a year divided by the annual total.</div>
+    </div>
+    <div class="panel">
+      <h3 data-f="panelTitle"></h3>
+      <p style="margin:0 0 24px;font-size:16px;color:var(--muted)" data-f="panelIntro"></p>
+      <div id="panel"></div>
+      <div style="margin-top:20px;font-size:14px;color:var(--muted)" data-f="panelFoot"></div>
+    </div>
+  </div></section>
+
+  <section class="block band pad" id="lives"><div class="wrap">
+    <div class="kicker" style="color:#F2A7B0">Lives lost</div>
+    <h2 style="margin-top:12px">Open borders are deadly for the migrants too</h2>
+    <p class="lede">Cartels run the routes, charge for every crossing, and leave people to die. These are the numbers from the years the border was open.</p>
+    <div class="lgrid" id="livesGrid"></div>
+  </div></section>
+
+  <section class="block pad" id="timeline"><div class="wrap">
+    <div class="kicker">Who settled here, year by year</div>
+    <h2 style="margin-top:6px">New permanent residents by country of birth</h2>
+    <p class="lede">Green cards granted each fiscal year, FY2014&ndash;FY2023, for the five largest countries of birth, all on one fixed scale. Press play to watch the shift. Bars are colored by the president in office: blue for Democrats, stripes for Republicans.</p>
+    <div id="tlNote"></div>
+    <div class="tl">
+      <div class="tl-head"><div><div class="tl-year" id="tlYear">FY2014</div><div class="tl-total" id="tlTotal"></div></div><span class="tl-adm" id="tlAdm"></span>
+        <div class="tl-ctrl"><button type="button" id="tlPlay">&#9658; Play</button><label class="sr" for="tlSlider" style="position:absolute;left:-9999px">Year</label><input type="range" id="tlSlider" min="0" max="9" value="0"></div></div>
+      <div class="tl-bars" id="tlBars" role="img" aria-label="Bar chart of green cards by country of birth for the selected year"></div>
+      <p style="font-size:13px;color:var(--faint);margin-top:10px">Source: <a href="https://ohss.dhs.gov/topics/immigration/yearbook/2023/table3">DHS Office of Homeland Security Statistics, 2023 Yearbook, Table 3</a>. Fiscal years run October&ndash;September. These are legal permanent residents, not border crossings.</p>
+    </div>
+  </div></section>
+
+  <section class="block pad" id="cases-section" hidden><div class="wrap">
+    <div class="kicker" style="color:var(--blue)">In Memoriam</div>
+    <h2 style="margin-top:12px">Behind every number, a name</h2>
+    <p class="lede">Documented cases, stated only as far as court records and reporting support. Photos are published with the family's permission.</p>
+    <div class="cases" id="cases"></div>
+  </div></section>
+
+  <section class="block pad"><div class="wrap split">
+    <div class="critic">
+      <div class="kicker" style="color:var(--faint)">How the count works</div>
+      <p data-f="critic"></p>
+      <div class="kicker" style="color:var(--blue);margin-top:24px">Context</div>
+      <p data-f="context"></p>
+      <p style="font-size:14px;color:var(--muted)">Source: <span data-f="sourceName"></span>. <span data-f="method"></span> <a id="srcLink2" href="#">Data</a></p>
+    </div>
+  </div></section>
+</main>
+
+<div id="chrome-bottom"></div>
+
+<script src="assets/vendor/d3.min.js"></script>
+<script src="assets/vendor/topojson-client.min.js"></script>
+<script src="data/geo-us.js"></script>
+<script src="data/county-2024.js"></script>
+<script src="data/reimpact-data.js"></script>
+<script src="assets/common.js"></script>
+<script>
+(function(){
+  REIMPACT.chrome('immigration.html');
+  var MAX = 2475669;
+  var RAMP = ['#FFFFFF','#C9D3E0','#8FA6C4','#6A8BBA'];
+  var PRE='#4A72B8', POST='url(#flagSm)', PRE_SHARE=0.72;
+  var FLAGCSS='repeating-linear-gradient(135deg,#B22234 0 4px,#FFFFFF 4px 7px,#3C3B6E 7px 11px,#FFFFFF 11px 14px)';
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  var DATA = {
+    us: {
+      kicker:'U.S. Southwest border · FY2022–FY2025',
+      heroFigure:'7.4M',
+      heroText:'Encounters recorded by U.S. Customs and Border Protection at the Southwest border in four fiscal years. Then, in FY2025, the total fell 79% from the year before.',
+      years:[['FY22',2378944],['FY23',2475669],['FY24',2135005],['FY25',443671]],
+      crowdIntro:'Four fiscal years of Southwest border encounters, drawn to scale.',
+      ratePeak:'12.7 sec', ratePeakText:'One Southwest border encounter, on average, every 12.7 seconds across FY2023.',
+      rateNow:'71 sec', rateNowText:'FY2025 average, after a 79% year-over-year drop.',
+      panelTitle:'The break: Biden months vs Trump months',
+      panelIntro:'The same fiscal year, split at the inauguration. Border Patrol apprehensions fell to the lowest full-year level since 1970.',
+      panel:[['Under Biden, Oct 1 to Jan 19 (111 days)',172026,'pre'],['Under Trump, Jan 20 to Sep 30 (254 days)',65539,'post']],
+      panelFoot:'Per day: about 1,550 under Biden, 258 under Trump. Source: CBP data via The Center Square; CBP year-end release.',
+      sourceName:'U.S. Customs and Border Protection — Southwest Land Border Encounters',
+      method:'Encounters combine Border Patrol Title 8 apprehensions, Office of Field Operations inadmissibles at ports of entry, and Title 42 expulsions. Fiscal years run October to September. CBP notes its figures can be revised.',
+      sourceUrl:'https://www.cbp.gov/newsroom/stats/southwest-land-border-encounters',
+      livesTitle:'Deaths on the crossing',
+      livesIntro:'Migrants who died crossing the U.S.–Mexico border: drowned in the Rio Grande, killed by desert heat, fallen from barriers, or abandoned by smugglers. FY2022 was the deadliest year on record. One figure is one person.',
+      livesCap:'deaths recorded by Border Patrol in FY2021 and FY2022 combined.',
+      lives:[['FY2021',546],['FY2022 — record',853]],
+      livesFoot:'Grey figures: deaths during the Biden administration. Source: Border Patrol internal data reported by CBS News (Oct 2022). Counts only deaths Border Patrol identified on U.S. soil and are likely an undercount. Includes 53 people found dead in one abandoned tractor-trailer in San Antonio, June 2022.',
+      cases:[
+        {name:'Laken Riley', meta:'22 · Athens, Georgia · February 22, 2024', text:'A nursing student at Augusta University, killed while running on a University of Georgia trail. Jose Ibarra, a Venezuelan national in the country illegally, was convicted of murder and sentenced to life without parole in November 2024. Congress passed the Laken Riley Act in her name.', src:'https://krdo.com/news/2024/11/20/man-sentenced-to-life-in-prison-without-parole-in-the-killing-of-laken-riley/'},
+        {name:'Jocelyn Nungaray', meta:'12 · Houston, Texas · June 17, 2024', text:'Found strangled in a Houston creek. Two Venezuelan men were charged with capital murder; according to ICE, Border Patrol had arrested both near El Paso months earlier and released them with notices to appear.', src:'https://abc11.com/post/jocelyn-nungaray-strangled-2-capital-murder-suspects-were-arrested-ice/14985217/'},
+        {name:'[NAME]', meta:'[AGE] · [PLACE] · [DATE]', text:'[Documented case summary, sourced to court records.]', src:''}
+      ],
+      critic:'Encounters count events, not individuals. Under Title 42 expulsions, many people were caught more than once, so the number of unique people is lower than the total. Estimated "gotaways" who were never caught are not in these figures at all.',
+      context:'The two points cut in opposite directions: repeat crossings inflate the count, while evasions are missing from it. Neither changes the scale of the FY2022–FY2024 surge or the size of the FY2025 drop.'
+    },
+    eu: {
+      kicker:'EU external borders · 2022–2025',
+      heroFigure:'1.13M',
+      heroText:'Irregular border crossings detected at the EU’s external borders in four years, peaking at about 380,000 in 2023, the highest since 2016. Detections fell to about 178,000 in 2025.',
+      years:[['2022',330000],['2023',380000],['2024',239000],['2025',178000]],
+      crowdIntro:'Four years of irregular crossings into the EU, on the same 10,000-per-figure scale as the U.S. view.',
+      ratePeak:'83 sec', ratePeakText:'One irregular crossing detected, on average, every 83 seconds across 2023.',
+      rateNow:'177 sec', rateNowText:'2025 average, after a 26% year-over-year drop.',
+      panelTitle:'Where they came in, 2023',
+      panelIntro:'The Central Mediterranean, mostly from Tunisia and Libya to Italy, carried two in five crossings.',
+      panel:[['Central Mediterranean',158000],['Western Balkans (≈26%)',98800],['Eastern Mediterranean (≈16%)',60800],['Western African',40000]],
+      panelFoot:'Source: Frontex, 2023 preliminary figures. Balkan and Eastern Med values computed from Frontex route shares.',
+      sourceName:'Frontex — European Border and Coast Guard Agency',
+      method:'Frontex counts detections of irregular border crossings at the EU’s external borders. Calendar years. Preliminary annual figures: 2022: 330,000; 2023: ≈380,000; 2024: 239,000; 2025: ≈178,000.',
+      sourceUrl:'https://www.frontex.europa.eu/media-centre/news/news-release/',
+      livesTitle:'Deaths in the Mediterranean',
+      livesIntro:'People who died or went missing attempting the sea crossing, most in overcrowded, unseaworthy boats put to sea by smuggling gangs. One figure is one person.',
+      livesCap:'lives lost in the Mediterranean in 2024 and 2025 combined, per IOM estimates.',
+      lives:[['2024',2573],['2025',1878]],
+      livesFoot:'Source: International Organization for Migration estimates, as reported by Frontex (Jan 2026). Bodies are often never recovered, so true totals are likely higher.',
+      cases:[
+        {name:'[NAME]', meta:'[AGE] · [PLACE] · [DATE]', text:'[Documented case summary, sourced to court records.]', src:''},
+        {name:'[NAME]', meta:'[AGE] · [PLACE] · [DATE]', text:'[Documented case summary, sourced to court records.]', src:''},
+        {name:'[NAME]', meta:'[AGE] · [PLACE] · [DATE]', text:'[Documented case summary, sourced to court records.]', src:''}
+      ],
+      critic:'Frontex counts detections, not people. The same person can be detected crossing at several points, for example entering Greece and again in the Western Balkans, so totals overstate individuals.',
+      context:'Detections also miss people who arrive undetected or overstay visas. The 2023 total was the highest since the 2015–2016 crisis.'
+    }
+  };
+
+  function fmt(n){return n.toLocaleString('en-US');}
+  function personSvg(color){
+    var s=document.createElementNS('http://www.w3.org/2000/svg','svg');
+    s.setAttribute('viewBox','0 0 10 20'); s.setAttribute('aria-hidden','true'); s.setAttribute('fill',color);
+    var u=document.createElementNS('http://www.w3.org/2000/svg','use'); u.setAttribute('href','#person');
+    s.appendChild(u); return s;
+  }
+
+  // reveal figures progressively when the crowd scrolls into view
+  function revealCrowd(container, onTick){
+    var figs=container.querySelectorAll('svg');
+    var total=figs.length;
+    if(reduce){ for(var i=0;i<total;i++) figs[i].classList.remove('hide'); if(onTick) onTick(total); return; }
+    var shown=0, per=Math.max(1,Math.ceil(total/90));
+    function step(){
+      var end=Math.min(total,shown+per);
+      for(var i=shown;i<end;i++) figs[i].classList.remove('hide');
+      shown=end; if(onTick) onTick(shown);
+      if(shown<total) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
+  function whenVisible(el, fn){
+    if(!('IntersectionObserver' in window)){ fn(); return; }
+    var io=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ io.disconnect(); fn(); } }); },{threshold:0.15});
+    io.observe(el);
+  }
+
+  function render(r){
+    var d=DATA[r];
+    document.querySelectorAll('[data-f]').forEach(function(el){ var k=el.getAttribute('data-f'); if(d[k]!==undefined) el.textContent=d[k]; });
+
+    // crowd: 1 figure = 10,000
+    var crowd=document.getElementById('crowd'), legend=document.getElementById('crowdLegend');
+    crowd.innerHTML=''; legend.innerHTML='';
+    var frag=document.createDocumentFragment(), count=0;
+    var isUS = r==='us';
+    if(isUS){
+      legend.innerHTML='<div><span class="sw" style="background:'+PRE+'"></span>Biden administration (D), before Jan 20, 2025</div><div><span class="sw" style="background:'+FLAGCSS+'"></span>Trump administration (R), since Jan 20, 2025</div>';
+    }
+    d.years.forEach(function(y,i){
+      var n=Math.round(y[1]/10000); count+=n;
+      var segs;
+      if(!isUS){
+        segs=[[n,RAMP[i]]];
+        var lg=document.createElement('div');
+        lg.innerHTML='<span class="sw" style="background:'+RAMP[i]+'"></span>'+y[0]+' · '+n+' figures';
+        legend.appendChild(lg);
+      } else if(i<3){ segs=[[n,PRE]]; }
+      else { var p=Math.round(n*PRE_SHARE); segs=[[p,PRE],[n-p,POST]]; }
+      segs.forEach(function(sg){ for(var k=0;k<sg[0];k++){ var s=personSvg(sg[1]); s.classList.add('hide'); frag.appendChild(s); } });
+    });
+    crowd.appendChild(frag);
+    crowd.setAttribute('aria-label',count+' figures, each representing 10,000 people');
+    document.getElementById('crowdFoot').textContent=count+' figures in total, rounded to the nearest 10,000 per year.'+(isUS?' FY2025 ran Oct 2024\u2013Sep 2025; its split is estimated from Border Patrol apprehensions (72% fell before Jan 20, 2025).':'');
+    whenVisible(crowd,function(){ revealCrowd(crowd); });
+
+    // bars
+    var bars=document.getElementById('bars'); bars.innerHTML='';
+    d.years.forEach(function(y,i){
+      var row=document.createElement('div'); row.className='bar-row';
+      row.innerHTML='<div class="bar-lab">'+y[0]+'</div><div class="bar-track"><div class="bar-fill" style="width:0;background:'+(isUS ? (i<3 ? PRE : 'linear-gradient(90deg,'+PRE+' 0 '+(PRE_SHARE*100)+'%,transparent '+(PRE_SHARE*100)+'% 100%),'+FLAGCSS) : ['#9DB3D3','#5F84B8','#2E5A96','#112E51'][i])+'"></div></div><div class="bar-val">'+fmt(y[1])+'</div>';
+      bars.appendChild(row);
+      var fill=row.querySelector('.bar-fill'), pct=(y[1]/MAX*100).toFixed(1)+'%';
+      requestAnimationFrame(function(){ requestAnimationFrame(function(){ fill.style.width=pct; }); });
+    });
+    var link=document.getElementById('srcLink'); link.href=d.sourceUrl; link.textContent=d.sourceUrl; document.getElementById('srcLink2').href=d.sourceUrl;
+
+    // side panel
+    var panel=document.getElementById('panel'), pmax=Math.max.apply(null,d.panel.map(function(p){return p[1];}));
+    panel.innerHTML='';
+    d.panel.forEach(function(p){
+      var row=document.createElement('div'); row.className='prow';
+      row.innerHTML='<div class="top"><span style="font-weight:600"></span><span style="font-weight:700;font-variant-numeric:tabular-nums">'+fmt(p[1])+'</span></div><div class="trk"><div class="fil" style="width:'+(p[1]/pmax*100).toFixed(1)+'%;'+(p[2]==='pre'?'background:#4A72B8':p[2]==='post'?'background:'+FLAGCSS+';border:1px solid #0A2A52':'')+'"></div></div>';
+      row.querySelector('.top span').textContent=p[0];
+      panel.appendChild(row);
+    });
+
+    // lives lost: large-number grid from the data file
+    (function(){
+      var R=REIMPACT, L=function(id,p){ return p?R.row(id,'US',p):R.latest(id); };
+      var cells=[
+        [L('migrant_border_deaths','FY2022'),'853','migrants died crossing the U.S.\u2013Mexico border in FY2022, the deadliest year on record (546 the year before)'],
+        [L('trailer_deaths'),'53','people found dead in one abandoned smuggling truck in San Antonio, June 2022'],
+        [L('cartel_smuggling_revenue'),'$13B','a year for the cartels from smuggling people, up from about $500 million in 2018'],
+        [L('msf_darien_sexual_violence'),'397','victims of sexual violence treated by Doctors Without Borders on one route, the Dari\u00e9n Gap, in 2023 alone (180 in 2022); some as young as 11'],
+        [L('border_attacks_reported'),'1,300','attacks on migrants reported along the U.S.\u2013Mexico border in six months of 2023, including sexual assaults'],
+        [L('uac_no_nta'),'291,000+','unaccompanied children who were never given a notice to appear in court, per the DHS Inspector General']
+      ];
+      document.getElementById('livesGrid').innerHTML=cells.map(function(c){
+        return '<div class="lcell"><div class="n">'+c[1]+'</div><div class="l">'+R.esc(c[2])+'</div><div class="s">Source: '+R.src(c[0])+'</div></div>';
+      }).join('');
+    })();
+
+    // case files (shared memorial data, immigration-linked)
+    var cases=document.getElementById('cases');
+    cases.innerHTML=REIMPACT.data.memorial.cases.filter(function(c){ return c.policy_link==='immigration'; }).map(function(c){
+      var R=REIMPACT, place=[c.city,c.state].filter(Boolean).join(', ');
+      return '<article class="case"><div class="photo">[PHOTO \u2014 with family permission]</div><div class="body"><div class="name">'+R.esc(c.name)+'</div><div class="meta">'+[c.age,place,c.date_of_death].filter(function(x){return x!==''&&x!=null;}).map(R.esc).join(' \u00b7 ')+'</div><p>'+R.esc(c.summary)+' '+R.esc(c.outcome)+'</p><div class="tag">Status: '+R.esc(c.case_status)+' \u00b7 <a href="memorial.html#'+R.esc(c.id)+'">Memorial</a> \u00b7 <a href="'+R.esc(c.sources[0])+'" target="_blank" rel="noopener">Source</a></div></div></article>';
+    }).join('');
+  }
+
+  document.querySelectorAll('.toggle button').forEach(function(b){
+    b.addEventListener('click',function(){
+      document.querySelectorAll('.toggle button').forEach(function(x){ x.setAttribute('aria-pressed', x===b?'true':'false'); });
+      render(b.getAttribute('data-r'));
+    });
+  });
+  var sb=document.querySelector('.src-btn'), sp=document.getElementById('srcA');
+  sb.addEventListener('click',function(){ var open=sp.hasAttribute('hidden'); if(open) sp.removeAttribute('hidden'); else sp.setAttribute('hidden',''); sb.setAttribute('aria-expanded',open?'true':'false'); });
+
+  render('us');
+  (function(){
+    var R=REIMPACT, T=R.data.immigration.lpr_by_country, years=T.years, names=Object.keys(T.countries).slice(0,5), idx=0, timer=null;
+    var max=0; names.forEach(function(n){ years.forEach(function(y){ max=Math.max(max,T.countries[n][y]); }); });
+    var bars=document.getElementById('tlBars');
+    bars.innerHTML=names.map(function(n){ return '<div class="tl-row" data-n="'+R.esc(n)+'"><span class="nm">'+R.esc(n)+'</span><span class="bx"><i></i></span><b></b></div>'; }).join('');
+    var rows={}; bars.querySelectorAll('.tl-row').forEach(function(r){ rows[r.getAttribute('data-n')]=r; });
+    var FLAG='repeating-linear-gradient(135deg,#B22234 0 4px,#FFFFFF 4px 7px,#0A2A52 7px 11px,#FFFFFF 11px 14px)';
+    function show(i){
+      idx=i; var y=years[i], adm=T.admin[y];
+      document.getElementById('tlYear').textContent='FY'+y;
+      document.getElementById('tlTotal').textContent=R.fmt(T.total[y],0)+' green cards in all';
+      var a=document.getElementById('tlAdm'); a.innerHTML=(adm==='R'?'<span style="display:inline-block;width:14px;height:12px;margin-right:6px;vertical-align:-1px;border:1px solid #0A2A52;background:'+FLAG+'"></span>Trump (R)':(+y<2017?'Obama (D)':'Biden (D)')); a.style.background=adm==='R'?'#fff':'#2F5FA7'; a.style.color=adm==='R'?'#0A2A52':'#fff'; a.style.border=adm==='R'?'2px solid #0A2A52':'0';
+      document.getElementById('tlSlider').value=i;
+      names.slice().sort(function(p,q){ return T.countries[q][y]-T.countries[p][y]; }).forEach(function(n,rank){
+        var r=rows[n], val=T.countries[n][y];
+        r.style.transform='translateY('+(rank*34)+'px)';
+        var bar=r.querySelector('i'); bar.style.width=(val/max*100).toFixed(1)+'%'; bar.style.background=adm==='R'?FLAG:'#2F5FA7'; bar.style.border=adm==='R'?'1px solid #0A2A52':'0';
+        r.querySelector('b').textContent=R.fmt(val,0);
+      });
+    }
+    function stop(){ clearInterval(timer); timer=null; document.getElementById('tlPlay').innerHTML='&#9658; Play'; }
+    document.getElementById('tlPlay').onclick=function(){
+      if(timer){ stop(); return; }
+      if(idx>=years.length-1) show(0);
+      this.innerHTML='&#10074;&#10074; Pause';
+      timer=setInterval(function(){ if(idx>=years.length-1){ stop(); return; } show(idx+1); },1400);
+    };
+    document.getElementById('tlSlider').oninput=function(){ stop(); show(+this.value); };
+    show(0);
+    var io=('IntersectionObserver' in window)&&!(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches) ? new IntersectionObserver(function(es){ if(es[0].isIntersecting){ io.disconnect(); document.getElementById('tlPlay').click(); } },{threshold:.4}) : null;
+    if(io) io.observe(bars);
+  })();
+  REIMPACT.onGeo(function(g){
+    var R=REIMPACT;
+    document.getElementById('tlNote').innerHTML = g==='US' ? '' : R.badge(false,'National figures; state-by-country data is the next pipeline addition');
+    document.getElementById('geoNote').innerHTML = g==='US' ? '' : R.badge(false,'Border and removal data are national');
+    var box=document.getElementById('scomp');
+    if(g==='US'){ box.hidden=true; return; }
+    var enc=['FY2022','FY2023','FY2024'].reduce(function(a,p){ return a+R.row('sw_encounters','US',p).value; },0);
+    var pop=R.latest('population',g), ratio=enc/pop.value, name=R.STATES[g];
+    var big = ratio>=1 ? ratio.toFixed(1)+'\u00d7' : Math.round(ratio*100)+'%';
+    var per=pop.value/20, nRes=20, nEnc=Math.round(enc/per), shown=Math.min(nEnc,200), figs='';
+    function fig(c,st){ return '<svg viewBox="0 0 10 20" aria-hidden="true" fill="'+c+'"'+(st?' stroke="'+st+'" stroke-width="1"':'')+'><use href="#person"/></svg>'; }
+    for(var i=0;i<nRes;i++) figs+=fig('#FFFFFF','#16202C');
+    for(var j2=0;j2<shown;j2++) figs+=fig('#16202C');
+    box.innerHTML='<div class="kicker">If they had all come to '+R.esc(name)+'</div><div class="big">'+big+'</div>'+
+      '<p>'+R.fmt(enc,0)+' Southwest border encounters in FY2022\u2013FY2024 '+(ratio>=1?'equal '+ratio.toFixed(1)+' times':'equal '+Math.round(ratio*100)+'% of')+' '+R.esc(name)+'\u2019s population of '+R.fmt(pop.value,0)+'.</p>'+
+      '<div class="people" role="img" aria-label="'+nRes+' figures for residents, '+nEnc+' for border encounters">'+figs+'</div>'+
+      '<div class="pkey"><span><i style="background:#FFFFFF;border:1px solid #16202C"></i>Residents of '+R.esc(name)+'</span><span><i style="background:#16202C"></i>Border encounters</span></div>'+
+      '<p style="font-size:12px">Each figure = '+R.fmt(Math.round(per),0)+' people, scaled to '+R.esc(name)+(nEnc>200?' (first 200 encounter figures shown)':'')+'. Encounters count events, not unique people.</p>'+
+      '<div id="miniMap" style="margin-top:12px"></div>';
+    R.usMap(document.getElementById('miniMap'),{onPick:function(k){ R.setGeo(k); }});
+    box.hidden=false;
+  });
+})();
+</script>
+</body>
+</html>
