@@ -1,0 +1,52 @@
+state_code,state_name,fips,youth_gender_law,youth_gender_status,higher_ed_dei,higher_ed_dei_measure,higher_ed_dei_year,governor_party
+AL,Alabama,01,yes,in effect,law,SB 129,2024,R
+AK,Alaska,02,no,,no,,,R
+AZ,Arizona,04,yes,surgery only,no,,,D
+AR,Arkansas,05,yes,enjoined (as of Sep 2026 per KFF),law,HB 1512 (Act 341),2025,R
+CA,California,06,no,,no,,,D
+CO,Colorado,08,no,,no,,,D
+CT,Connecticut,09,no,,no,,,D
+DE,Delaware,10,no,,no,,,D
+DC,District of Columbia,11,no,,no,,,D
+FL,Florida,12,yes,in effect,law,SB 266 / HB 931,2023,R
+GA,Georgia,13,yes,in effect,no,,,R
+HI,Hawaii,15,no,,no,,,D
+ID,Idaho,16,yes,in effect,law,SB 1274,2024,R
+IL,Illinois,17,no,,no,,,D
+IN,Indiana,18,yes,in effect,executive order,EO 25-14,2025,R
+IA,Iowa,19,yes,in effect,law,SF 2435,2024,R
+KS,Kansas,20,yes,in effect,law,HB 2105,2024,D
+KY,Kentucky,21,yes,in effect,law,HB 4,2025,D
+LA,Louisiana,22,yes,in effect,no,,,R
+ME,Maine,23,no,,no,,,D
+MD,Maryland,24,no,,no,,,D
+MA,Massachusetts,25,no,,no,,,D
+MI,Michigan,26,no,,no,,,D
+MN,Minnesota,27,no,,no,,,D
+MS,Mississippi,28,yes,in effect,no,,,R
+MO,Missouri,29,yes,in effect,no,,,R
+MT,Montana,30,yes,enjoined (state constitution),no,,,R
+NE,Nebraska,31,yes,in effect,no,,,R
+NV,Nevada,32,no,,no,,,R
+NH,New Hampshire,33,yes,in effect,no,,,R
+NJ,New Jersey,34,no,,no,,,D
+NM,New Mexico,35,no,,no,,,D
+NY,New York,36,no,,no,,,D
+NC,North Carolina,37,yes,in effect,law,SB 364,2023,D
+ND,North Dakota,38,yes,in effect,law,SB 2247,2023,R
+OH,Ohio,39,yes,in effect,law,SB 1,2025,R
+OK,Oklahoma,40,yes,in effect,no,,,R
+OR,Oregon,41,no,,no,,,D
+PA,Pennsylvania,42,no,,no,,,D
+RI,Rhode Island,44,no,,no,,,D
+SC,South Carolina,45,yes,in effect,no,,,R
+SD,South Dakota,46,yes,in effect,law,HB 1012,2023,R
+TN,Tennessee,47,yes,in effect (upheld in Skrmetti),law,HB 1376 / SB 102,,R
+TX,Texas,48,yes,in effect,law,SB 17,2023,R
+UT,Utah,49,yes,in effect,law,HB 261,2024,R
+VT,Vermont,50,no,,no,,,R
+VA,Virginia,51,no,,no,,,D
+WA,Washington,53,no,,no,,,D
+WV,West Virginia,54,yes,in effect,executive order,EO 3-25,2025,R
+WI,Wisconsin,55,no,,no,,,D
+WY,Wyoming,56,yes,in effect,law,HB 147,2025,R

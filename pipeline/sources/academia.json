@@ -1,0 +1,643 @@
+{
+ "schema_version": 1,
+ "international": {
+  "national": {
+   "year": "2024/25",
+   "total": 1177766,
+   "india": 363019,
+   "china": 265919,
+   "opt": 294253,
+   "fall_2025_change_pct": -1,
+   "source": "https://opendoorsdata.org/wp-content/uploads/2025/11/OD25_Press-Release_EMBARGO.pdf",
+   "source_name": "IIE Open Doors 2025"
+  },
+  "schools": [
+   {
+    "name": "Harvard University",
+    "state": "MA",
+    "year": "Fall 2025",
+    "international_total": 6749,
+    "international_share_pct": 28,
+    "by_origin": [
+     [
+      "China",
+      1500,
+      "nearly"
+     ],
+     [
+      "India",
+      545,
+      ""
+     ]
+    ],
+    "notes": "Highest foreign share since 2002. Indian enrollment fell more than 30%; Chinese enrollment rose 4.5%.",
+    "source": "https://thepienews.com/harvards-international-enrolments-rise-amid-trump-attacks/",
+    "source_name": "The PIE News (Harvard data)"
+   }
+  ],
+  "class_race": [
+   {
+    "school": "Harvard College",
+    "class": "2029",
+    "asian_pct": 41,
+    "black_pct": 11.5,
+    "hispanic_pct": 11,
+    "international_pct": 15,
+    "unreported_pct": 8,
+    "notes": "Second class admitted after SFFA v. Harvard ended race-based admissions. Harvard changed its method (share of students who reported race), so comparisons with earlier classes are approximate.",
+    "source": "https://www.thecrimson.com/article/2025/10/23/admissions-data-class-2029/",
+    "source_name": "The Harvard Crimson"
+   }
+  ]
+ },
+ "foreign_money": {
+  "total_2025_usd_bn": 5.2,
+  "cumulative_usd_bn": 67.6,
+  "cumulative_since": 1986,
+  "institutions": 555,
+  "top_sources_2025": [
+   "Qatar",
+   "United Kingdom",
+   "China",
+   "Switzerland",
+   "Japan",
+   "Germany",
+   "Saudi Arabia"
+  ],
+  "top_recipients_cumulative_usd_bn": [
+   [
+    "Harvard",
+    4.2
+   ],
+   [
+    "Carnegie Mellon",
+    3.9
+   ],
+   [
+    "MIT",
+    3.5
+   ],
+   [
+    "Cornell",
+    3.1
+   ],
+   [
+    "Penn",
+    2.8
+   ]
+  ],
+  "countries_of_concern_usd_m": [
+   [
+    "Harvard",
+    610.8
+   ],
+   [
+    "MIT",
+    490.1
+   ],
+   [
+    "NYU",
+    462.5
+   ],
+   [
+    "Stanford",
+    418.5
+   ],
+   [
+    "Yale",
+    400.2
+   ]
+  ],
+  "source": "https://missouriindependent.com/?p=29593",
+  "source_name": "States Newsroom (Education Department Section 117 data)"
+ },
+ "ideology": {
+  "harvard_faculty": {
+   "liberal_pct": 77,
+   "moderate_pct": 20,
+   "conservative_pct": 3,
+   "n": 386,
+   "year": 2023,
+   "note": "Conservative and very conservative combined, rounded; survey of Faculty of Arts and Sciences and SEAS, not weighted.",
+   "source": "https://thecrimson.com/article/2023/5/22/faculty-survey-2023-politics",
+   "source_name": "The Harvard Crimson faculty survey"
+  },
+  "harvard_fire": {
+   "rank": 251,
+   "of": 251,
+   "self_censor_pct": 28,
+   "uncomfortable_class_pct": 67,
+   "shoutdown_ok_pct": 40,
+   "year": 2025,
+   "source": "https://www.fire.org/sites/default/files/2024/09/2025%20CFSR%20Spotlight%20-%20Harvard.pdf",
+   "source_name": "FIRE 2025 College Free Speech Rankings"
+  }
+ },
+ "majors": {
+  "degrees_2020_21": [
+   [
+    "Business",
+    391375
+   ],
+   [
+    "Health professions",
+    268018
+   ],
+   [
+    "Social sciences and history",
+    160827
+   ],
+   [
+    "Psychology",
+    126944
+   ],
+   [
+    "Engineering",
+    126037
+   ],
+   [
+    "Computer science",
+    104874
+   ],
+   [
+    "Visual and performing arts",
+    90022
+   ],
+   [
+    "English",
+    35762
+   ],
+   [
+    "Philosophy and religion",
+    11988
+   ],
+   [
+    "Area, ethnic, cultural and gender studies",
+    7374
+   ]
+  ],
+  "degrees_source": "https://nces.ed.gov/programs/digest/d22/tables/dt22_322.10.asp",
+  "degrees_source_name": "NCES Digest of Education Statistics, table 322.10",
+  "early_career_pay": [
+   [
+    "Computer engineering",
+    80000
+   ],
+   [
+    "Computer science",
+    80000
+   ],
+   [
+    "Chemical engineering",
+    80000
+   ],
+   [
+    "Electrical engineering",
+    78000
+   ],
+   [
+    "Mechanical engineering",
+    75000
+   ],
+   [
+    "Anthropology",
+    42000
+   ],
+   [
+    "Social services",
+    42000
+   ],
+   [
+    "General social sciences",
+    41000
+   ],
+   [
+    "Performing arts",
+    41900
+   ],
+   [
+    "Foreign language",
+    40000
+   ]
+  ],
+  "mid_career_pay": [
+   [
+    "Aerospace engineering",
+    125000
+   ],
+   [
+    "Computer engineering",
+    122000
+   ],
+   [
+    "Computer science",
+    115000
+   ],
+   [
+    "Economics",
+    110000
+   ],
+   [
+    "Social services",
+    54000
+   ],
+   [
+    "Early childhood education",
+    49000
+   ]
+  ],
+  "pay_source": "https://www.fortune.com/2025/05/19/some-degrees-really-are-a-waste-of-time-and-money-these-are-the-10-worst-paying-college-majors",
+  "pay_source_name": "Federal Reserve Bank of New York data, via Fortune",
+  "pay_source_2": "https://fortune.com/article/not-all-degrees-are-a-waste-of-time-and-money-these-majors-will-lead-to-six-figure-salaries-after-college",
+  "roi": {
+   "high_fields": "Engineering, computer science, nursing, economics",
+   "high_roi": "above $500,000 median lifetime return",
+   "low_fields": "Psychology, English, education, fine arts",
+   "low_roi": "below $100,000 median lifetime return",
+   "bachelors_negative_pct": 23,
+   "programs": 53000,
+   "method": "Lifetime earnings gain (from alumni earnings records) minus the cost of college, adjusted for the risk of not finishing.",
+   "source": "https://substack.freopp.org/p/does-college-pay-off-freopps-latest",
+   "source_name": "FREOPP, Does College Pay Off?"
+  }
+ },
+ "top": {
+  "_meta": {
+   "compiled": "2026-10-10",
+   "notes": "International shares come from each school's own institutional-research or international-office figures, not one IPEDS pull, because NCES/IPEDS and the Urban Institute API were unreachable from this environment. Years differ by school (fall 2023-24 to fall 2025). Class-of-2029 race figures use different methods: Harvard, Columbia, Yale and Stanford count multiracial students in every group they pick (totals over 100%), while MIT uses IPEDS single categories."
+  },
+  "intl_share": [
+   {
+    "school": "Carnegie Mellon",
+    "year": "Fall 2024",
+    "intl_count": 7430,
+    "total_enrollment": 16676,
+    "intl_pct": 44.6,
+    "undergrad_pct": 23.3,
+    "grad_pct": 64.1,
+    "scope": "Pittsburgh campus",
+    "source": "https://www.cmu.edu/ira/2024-info-at-a-glance.pdf"
+   },
+   {
+    "school": "Columbia",
+    "year": "Fall 2025",
+    "intl_count": 13915,
+    "total_enrollment": 35978,
+    "intl_pct": 39,
+    "undergrad_pct": 22,
+    "grad_pct": 45,
+    "source": "https://opir.columbia.edu/sites/opir.columbia.edu/files/content/Statistical%20Abstract/opir_enrollment_ethnicity.pdf"
+   },
+   {
+    "school": "MIT",
+    "year": "2025-26 (Oct 2025)",
+    "intl_count": 3437,
+    "total_enrollment": 11816,
+    "intl_pct": 29.1,
+    "undergrad_pct": 12,
+    "grad_pct": 41,
+    "pct_note": "total % calculated from count/enrollment",
+    "source": "https://facts.mit.edu/enrollment-statistics"
+   },
+   {
+    "school": "Harvard",
+    "year": "Fall 2025",
+    "intl_count": 6749,
+    "intl_pct": 28,
+    "note": "Most since at least 2002, per Harvard data reported by Bloomberg (Jan 2026)",
+    "source": "https://www.business-standard.com/world-news/harvard-enrolls-record-international-students-despite-trump-admin-curbs-126011300122_1.html",
+    "source_alt": "https://www.bloomberg.com/news/articles/2026-01-12/harvard-s-foreign-enrollment-hits-record-despite-trump-battle"
+   },
+   {
+    "school": "Yale",
+    "year": "Fall 2024",
+    "intl_count": 3776,
+    "total_enrollment": 15564,
+    "intl_pct": 24,
+    "undergrad_pct": 11,
+    "grad_pct": 35,
+    "source": "https://oir.yale.edu/sites/default/files/factsheet_24-25_vf_20250317.pdf"
+   },
+   {
+    "school": "Princeton",
+    "year": "2023-24",
+    "intl_count": 2318,
+    "intl_pct": 23,
+    "undergrad_pct": 14,
+    "grad_pct": 42,
+    "note": "Count includes 242 non-degree students",
+    "source": "https://davisic.princeton.edu/document/1161"
+   },
+   {
+    "school": "Penn",
+    "year": "Fall 2025",
+    "intl_count": 6785,
+    "total_enrollment": 29384,
+    "intl_pct": 23.1,
+    "pct_note": "calculated from count/enrollment",
+    "source": "https://upenn.edu/about/facts"
+   }
+  ],
+  "intl_national_context": {
+   "year": "2024/25",
+   "intl_students_total": 1177766,
+   "share_of_us_higher_ed_pct": 6,
+   "fall_2025_snapshot": "total international students down 1%; new international enrollment down 17% (about 825 reporting institutions)",
+   "source": "https://opendoorsdata.org/wp-content/uploads/2025/11/OD25_Press-Release_EMBARGO.pdf",
+   "source_new_enrollment": "https://www.thedp.com/article/2025/11/penn-international-student-data-open-doors-national-decline"
+  },
+  "class_race": [
+   {
+    "school": "Harvard",
+    "class": "2029",
+    "asian_pct": 41,
+    "black_pct": 11.5,
+    "hispanic_pct": 11,
+    "white_pct": null,
+    "intl_pct": 15,
+    "note": "Harvard did not report a white share. 8% did not report race. Harvard changed how it counts race this year. Class of 2028: Asian 37%, Hispanic 16%.",
+    "source": "https://www.thecrimson.com/article/2025/10/23/admissions-data-class-2029/"
+   },
+   {
+    "school": "MIT",
+    "class": "2029",
+    "asian_pct": 38,
+    "black_pct": 6,
+    "hispanic_pct": 13,
+    "white_pct": 23,
+    "intl_pct": 11,
+    "two_or_more_pct": 7,
+    "note": "IPEDS method. Black share was 4% for class of 2028 and 9% for class of 2027.",
+    "source": "https://thetech.com/2025/11/14/co-2029-demographics"
+   },
+   {
+    "school": "Yale",
+    "class": "2029",
+    "asian_pct": 30,
+    "black_pct": 12,
+    "hispanic_pct": 13,
+    "white_pct": 44,
+    "native_pct": 3,
+    "intl_pct": 10,
+    "note": "Self-reported; multiracial students are counted in every group they picked. 21% of domestic first-years picked two or more.",
+    "source": "https://yafvolunteers.yale.edu/sites/default/files/2025-10/yale_classprofile2029web.pdf"
+   },
+   {
+    "school": "Columbia",
+    "class": "2029",
+    "asian_pct": 39,
+    "black_pct": 13,
+    "hispanic_pct": 19,
+    "white_pct": 47,
+    "native_pct": 3,
+    "intl_pct": 16,
+    "note": "Race percentages are shares of domestic students; multiple selections allowed, so totals exceed 100%. Data as of Aug 21, 2025.",
+    "source": "https://undergrad.admissions.columbia.edu/sites/default/files/2025-08/Columbia%20Class%20of%202029%20Profile.pdf"
+   },
+   {
+    "school": "Stanford",
+    "class": "2029",
+    "asian_pct": 43.95,
+    "black_pct": 5.8,
+    "hispanic_pct": 12.4,
+    "white_pct": 42.1,
+    "intl_pct": 12.7,
+    "note": "Preliminary; check-all-that-apply. Class of 2028: Asian 41.3%, Black 7%, Hispanic 15%.",
+    "source": "https://stanforddaily.com/?p=1280152"
+   },
+   {
+    "school": "Princeton",
+    "class": "2029",
+    "asian_pct": 27,
+    "black_pct": 5,
+    "hispanic_pct": null,
+    "white_pct": null,
+    "intl_pct": null,
+    "note": "Black share is described as the lowest since 1968. Hispanic share was 'stable' (no figure given).",
+    "source": "https://www.dailyprincetonian.com/article/2025/09/princeton-news-stlife-five-percent-class-of-2029-identify-black-african-american"
+   }
+  ],
+  "faculty": [
+   {
+    "study": "Langbert, 'Homogenous: The Political Affiliations of Elite Liberal Arts College Faculty', Academic Questions 31(2), Summer 2018",
+    "scope": "8,688 tenure-track PhD faculty at 51 of the top 66 US News liberal arts colleges",
+    "dem_rep_ratio": "10.4:1 (12.7:1 excluding West Point and Annapolis)",
+    "zero_republican_colleges": "39% of colleges (20 of 51) had a Republican share statistically indistinguishable from zero ('Republican free')",
+    "source": "https://academicquestions.org/homogenous-the-political-affiliations-of-elite-liberal-arts-college-faculty/"
+   },
+   {
+    "study": "Langbert, Quain & Klein, 'Faculty Voter Registration in Economics, History, Journalism, Law, and Psychology', Econ Journal Watch 13(3), Sept 2016",
+    "scope": "7,243 professors at 40 leading US universities",
+    "dem_rep_ratio": "11.5:1 overall (3,623 D vs 314 R)",
+    "by_field": {
+     "economics": "4.5:1",
+     "history": "33.5:1",
+     "journalism_communications": "20.0:1",
+     "law": "8.6:1",
+     "psychology": "17.4:1"
+    },
+    "source": "https://econjwatch.org/articles/faculty-voter-registration-in-economics-history-journalism-communications-law-and-psychology"
+   },
+   {
+    "study": "HERI Faculty Survey 2016-17 (UCLA)",
+    "scope": "20,771 full-time undergraduate teaching faculty at 143 four-year institutions",
+    "far_left_pct": 11.6,
+    "liberal_pct": 48.3,
+    "liberal_or_far_left_pct": 59.9,
+    "middle_pct": 28.1,
+    "conservative_pct": 11.7,
+    "far_right_pct": 0.4,
+    "trend": "Liberal share was 36.8% in 1989-90 and peaked at 50.3% in 2010-11.",
+    "source": "https://www.heri.ucla.edu/monographs/HERI-FAC2017-monograph-expanded.pdf"
+   },
+   {
+    "study": "Harvard Crimson FAS faculty survey 2025",
+    "scope": "406 responses from more than 1,400 Harvard FAS faculty",
+    "liberal_pct": 63,
+    "very_liberal_pct": 29,
+    "conservative_pct": 9,
+    "trend": "Liberal share: above 80% in 2022, over 75% in 2023, 70% in 2024, about 63% in 2025.",
+    "source": "https://www.thecrimson.com/article/2025/9/3/faculty-response-liberal/"
+   },
+   {
+    "study": "Buckley Institute report on Yale faculty party registration (Dec 2025)",
+    "scope": "1,666 faculty checked; 43 undergraduate departments",
+    "dem_pct": 82.3,
+    "rep_pct": 2.3,
+    "departments_with_zero_republicans": "27 of 43",
+    "source": "https://www.yahoo.com/news/articles/conservative-group-prominent-ct-university-100000733.html"
+   },
+   {
+    "study": "Yale Daily News analysis of 2025 FEC filings (reported Jan 2026)",
+    "scope": "FEC filings listing Yale as employer; filings listing 'professor' as occupation",
+    "professor_donations_to_dems_pct": 97.6,
+    "professor_donations_to_reps_pct": 0,
+    "note": "Secondary source (College Fix), because the original YDN article could not be found. A separate YDN 2024-cycle analysis found 97.26% of Yale-affiliated donations (over $750k) went to Democrats.",
+    "source": "https://www.thecollegefix.com/yale-professors-go-full-blue-97-6-percent-donate-to-dems-0-percent-to-gop/",
+    "source_2024_cycle": "https://yaledailynews.com/?p=192411"
+   }
+  ],
+  "free_speech": {
+   "report": "FIRE 2026 College Free Speech Rankings (published Sept 2025)",
+   "schools_ranked": 257,
+   "survey": "68,510 undergraduates at four-year schools, surveyed by College Pulse, Jan 3 to June 5, 2025",
+   "bottom": [
+    {
+     "rank": 257,
+     "school": "Barnard College",
+     "score": 40.74
+    },
+    {
+     "rank": 256,
+     "school": "Columbia University",
+     "score": 42.89
+    },
+    {
+     "rank": 255,
+     "school": "Indiana University",
+     "score": 43.87
+    },
+    {
+     "rank": 254,
+     "school": "University of Washington",
+     "score": 43.92
+    },
+    {
+     "rank": 253,
+     "school": "Northeastern University",
+     "score": 46.81
+    },
+    {
+     "rank": 252,
+     "school": "UC Davis",
+     "score": 47.46
+    },
+    {
+     "rank": 251,
+     "school": "Boston College",
+     "score": 47.59
+    },
+    {
+     "rank": 250,
+     "school": "New York University",
+     "score": 48.18
+    },
+    {
+     "rank": 249,
+     "school": "Middlebury College",
+     "score": 48.48
+    }
+   ],
+   "top": [
+    {
+     "rank": 1,
+     "school": "Claremont McKenna College",
+     "score": 79.86
+    },
+    {
+     "rank": 2,
+     "school": "Purdue University",
+     "score": 76.24
+    },
+    {
+     "rank": 3,
+     "school": "University of Chicago",
+     "score": 76.13
+    }
+   ],
+   "ivy_ranks": {
+    "Dartmouth": 35,
+    "Yale": 58,
+    "Princeton": 160,
+    "Brown": 187,
+    "Cornell": 227,
+    "Penn": 231,
+    "Harvard": 245,
+    "Columbia": 256
+   },
+   "elite_in_bottom_note": "Columbia (256) and Barnard (257) rank last. Harvard (245) and NYU (250) are in the bottom 15. Northeastern ranks 253.",
+   "national_stats": {
+    "shouting_down_acceptable_at_least_rarely_pct": 71,
+    "blocking_entry_acceptable_at_least_rarely_pct": 54,
+    "violence_acceptable_at_least_rarely_pct": 34,
+    "self_censor_at_least_occasionally_pct": {
+     "with_other_students": 59,
+     "with_professors": 61,
+     "in_class_discussions": 65
+    }
+   },
+   "source": "https://www.fire.org/research-learn/2026-college-free-speech-rankings"
+  },
+  "settlements": [
+   {
+    "school": "Penn",
+    "date": "2025-07-01",
+    "amount_usd": 0,
+    "terms": "Title IX resolution with the Education Department: Penn barred transgender women from women's sports, restored records to swimmers who lost to Lia Thomas, and sent apology letters.",
+    "source": "https://abc7news.com/post/university-pennsylvania-ban-transgender-athletes-feds-say-ending-civil-rights-case-focused-swimmer-lia-thomas/16906652/"
+   },
+   {
+    "school": "Columbia",
+    "date": "2025-07-23",
+    "amount_usd": 221000000,
+    "breakdown": "$200M to the federal government over 3 years, plus $21M to settle EEOC/civil-rights claims from Jewish employees",
+    "context": "More than $400M in grants had been canceled. Terms include an outside monitor, a review of the Middle East curriculum and the end of race-based programs.",
+    "source": "https://www.pbs.org/newshour/politics/columbia-university-makes-deal-with-trump-administration-agrees-to-pay-more-than-220-million-to-restore-federal-"
+   },
+   {
+    "school": "Brown",
+    "date": "2025-07-30",
+    "amount_usd": 50000000,
+    "breakdown": "$50M over 10 years to Rhode Island workforce-development groups (not to the government)",
+    "context": "Grants restored. Brown adopts federal definitions of male and female and shares admissions data by race. No outside monitor.",
+    "source": "https://abc7.com/post/brown-university-settlement-news-school-strikes-agreement-trump-administration-restore-lost-federal-funding/17382067/"
+   },
+   {
+    "school": "University of Virginia",
+    "date": "2025-10-22",
+    "amount_usd": 0,
+    "terms": "Agreement with the Justice Department to pause investigations, with quarterly compliance reports certified by the president through 2028. President James Ryan had resigned in June 2025 under DOJ pressure.",
+    "source": "https://www.wtvr.com/news/local-news/university-of-virginia-trump-administration-deal-pause-investigations-oct-22-2025"
+   },
+   {
+    "school": "Cornell",
+    "date": "2025-11-07",
+    "amount_usd": 60000000,
+    "breakdown": "$30M to the federal government plus $30M toward agricultural research that benefits U.S. farmers",
+    "context": "More than $250M in research funding restored. Quarterly compliance certification through 2028.",
+    "source": "https://www.pbs.org/newshour/education/cornell-announces-deal-with-trump-to-restore-withheld-federal-funding"
+   },
+   {
+    "school": "Northwestern",
+    "date": "2025-11-28",
+    "amount_usd": 75000000,
+    "breakdown": "$75M to the U.S. Treasury over 3 years",
+    "context": "About $790M in grants had been cut. This is the second-largest payment after Columbia's.",
+    "source": "https://abc7news.com/post/northwestern-university-pay-75-million-deal-trump-administration-restore-federal-funding/18226262/"
+   },
+   {
+    "school": "MIT",
+    "date": "2025-10-10",
+    "amount_usd": null,
+    "status": "No settlement. MIT was the first school to reject the administration's 'Compact for Academic Excellence in Higher Education'.",
+    "source": "https://www.wbur.org/news/2025/10/10/mit-trump-higher-education-compact"
+   },
+   {
+    "school": "Harvard",
+    "date": "2026-02-03",
+    "amount_usd": null,
+    "status": "No settlement as of Oct 2026. About $2.2-2.7B in research funds was frozen in April 2025. Judge Burroughs ruled for Harvard on Sept 3, 2025, and the government appealed. Talks over a $500M workforce-training deal collapsed, and on Feb 2, 2026 Trump demanded $1B. In summer 2026 a federal judge dismissed the government's antisemitism suit against Harvard.",
+    "source": "https://www.thecrimson.com/article/2026/2/3/trump-harvard-1-billion-claim/",
+    "source_alt": [
+     "https://en.wikipedia.org/wiki/Harvard_v._Department_of_Health_and_Human_Services",
+     "https://csmonitor.com/USA/Education/2026/1007/harvard-antisemitism-free-speech"
+    ]
+   }
+  ],
+  "settlements_total_cash_usd": {
+   "value": 406000000,
+   "components": "Columbia $221M + Northwestern $75M + Cornell $60M + Brown $50M",
+   "note": "Brown's $50M goes to workforce groups, not the government. Cornell's total includes $30M for agricultural research."
+  }
+ }
+}

@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "rules": [
+    "Only findings on the record: convictions, guilty pleas, official investigation reports, or the person's own announced decisions.",
+    "Charges that are pending or were dropped are labeled as such.",
+    "Both parties are listed under the same standard."
+  ],
+  "people": [
+    {"id": "menendez", "name": "Bob Menendez", "party": "D", "office": "U.S. Senator, New Jersey", "state": "NJ",
+     "finding": "Convicted of bribery and acting as an agent of Egypt; sentenced to 11 years in prison in January 2025. He reported to prison in June 2025.",
+     "status": "Convicted",
+     "links": [{"label": "Sentencing", "url": "https://cyprus-mail.com/2025/01/30/former-us-senator-bob-menendez-sentenced-to-11-years-in-prison-in-gold-bar-bribery-case"},
+               {"label": "Reports to prison", "url": "https://newjerseymonitor.com/2025/06/17/bob-menendez-new-jerseys-disgraced-ex-senator-to-head-to-prison/"}]},
+    {"id": "hunter-biden", "name": "Hunter Biden", "party": "D", "office": "Son of President Biden", "state": "DE",
+     "finding": "Convicted on federal gun charges in 2024 and pleaded guilty to federal tax charges; his father pardoned him on December 1, 2024, despite having said he would not.",
+     "status": "Convicted, then pardoned",
+     "links": [{"label": "The pardon (PBS)", "url": "https://www.pbs.org/newshour/politics/biden-pardons-his-son-hunter-on-gun-and-tax-charges-despite-previously-saying-he-wouldnt"}]},
+    {"id": "cuomo", "name": "Andrew Cuomo", "party": "D", "office": "Governor of New York", "state": "NY",
+     "finding": "An investigation by the New York attorney general found he sexually harassed multiple women. He resigned in August 2021.",
+     "status": "Resigned after official investigation",
+     "links": [{"label": "NPR", "url": "https://www.npr.org/2021/08/10/972725388"}]},
+    {"id": "walz", "name": "Tim Walz", "party": "D", "office": "Governor of Minnesota", "state": "MN",
+     "finding": "Fraud in state-administered federal programs grew on his watch: 98 people charged and possible losses near $9 billion, per investigators. Walz has not been charged. He dropped his reelection bid on January 5, 2026 as the House Oversight Committee opened an investigation.",
+     "status": "Oversight failure; not charged",
+     "links": [{"label": "WJLA", "url": "https://wjla.com/news/nation-world/fraud-probe-intensifies-as-walz-opts-out-of-reelection-house-oversight-takes-action-nick-shirley-investigation-james-comer"},
+               {"label": "Daily Signal", "url": "https://www.dailysignal.com/2026/01/05/amid-fraud-scandal-walz-wont-seek-third-term-as-minnesota-governor/"}]},
+    {"id": "santos", "name": "George Santos", "party": "R", "office": "U.S. Representative, New York", "state": "NY",
+     "finding": "Expelled from the House in 2023; pleaded guilty to wire fraud and aggravated identity theft and was sentenced to 87 months. President Trump commuted the sentence in October 2025.",
+     "status": "Convicted, sentence commuted",
+     "links": [{"label": "Commutation (ABC)", "url": "https://abc7ny.com/post/trump-says-he-has-commuted-sentence-former-new-york-congressman-george-santos-federal-fraud-case/18028217/"}]},
+    {"id": "gaetz", "name": "Matt Gaetz", "party": "R", "office": "U.S. Representative, Florida", "state": "FL",
+     "finding": "A House Ethics Committee report in December 2024 found he regularly paid for sex, including once with a 17-year-old, and used illicit drugs. He denied wrongdoing; the Justice Department did not charge him.",
+     "status": "Ethics finding; not charged",
+     "links": [{"label": "Key findings (PBS)", "url": "https://www.pbs.org/newshour/politics/4-key-findings-from-the-house-ethics-report-on-matt-gaetz-misconduct-allegations"}]}
+  ]
+}

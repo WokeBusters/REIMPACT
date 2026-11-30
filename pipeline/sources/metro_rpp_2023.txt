@@ -1,0 +1,371 @@
+Abilene (TX): 89.8
+Akron (OH): 92.8
+Albany (GA): 86.4
+Albany-Lebanon (OR): 104.6
+Albany-Schenectady-Troy (NY): 97.6
+Albuquerque (NM): 93.0
+Alexandria (LA): 86.2
+Allentown-Bethlehem-Easton (PA-NJ): 98.4
+Altoona (PA): 88.3
+Amarillo (TX): 90.8
+Ames (IA): 91.4
+Anchorage (AK): 104.5
+Ann Arbor (MI): 98.0
+Anniston-Oxford (AL): 87.2
+Appleton (WI): 93.6
+Asheville (NC): 96.1
+Athens-Clarke County (GA): 93.3
+Atlanta-Sandy Springs-Alpharetta (GA): 100.9
+Atlantic City-Hammonton (NJ): 97.2
+Auburn-Opelika (AL): 88.9
+Augusta-Richmond County (GA-SC): 91.0
+Austin-Round Rock-Georgetown (TX): 97.6
+Bakersfield (CA): 102.2
+Baltimore-Columbia-Towson (MD): 102.7
+Bangor (ME): 91.5
+Barnstable Town (MA): 105.8
+Baton Rouge (LA): 90.8
+Battle Creek (MI): 88.2
+Bay City (MI): 90.6
+Beaumont-Port Arthur (TX): 90.2
+Beckley (WV): 89.6
+Bellingham (WA): 104.1
+Bend (OR): 105.8
+Billings (MT): 89.6
+Binghamton (NY): 91.6
+Birmingham-Hoover (AL): 92.6
+Bismarck (ND): 89.6
+Blacksburg-Christiansburg (VA): 90.7
+Bloomington (IL): 92.0
+Bloomington (IN): 93.4
+Bloomsburg-Berwick (PA): 90.3
+Boise City (ID): 93.4
+Boston-Cambridge-Newton (MA-NH): 111.6
+Boulder (CO): 99.9
+Bowling Green (KY): 90.5
+Bremerton-Silverdale-Port Orchard (WA): 107.5
+Bridgeport-Stamford-Norwalk (CT): 106.5
+Brownsville-Harlingen (TX): 85.2
+Brunswick (GA): 89.7
+Buffalo-Cheektowaga (NY): 94.4
+Burlington (NC): 92.7
+Burlington-South Burlington (VT): 100.0
+California-Lexington Park (MD): 100.2
+Canton-Massillon (OH): 88.5
+Cape Coral-Fort Myers (FL): 102.6
+Cape Girardeau (MO-IL): 86.3
+Carbondale-Marion (IL): 87.2
+Carson City (NV): 94.1
+Casper (WY): 91.8
+Cedar Rapids (IA): 90.0
+Chambersburg-Waynesboro (PA): 93.9
+Champaign-Urbana (IL): 90.8
+Charleston (WV): 88.4
+Charleston-North Charleston (SC): 100.6
+Charlotte-Concord-Gastonia (NC-SC): 97.0
+Charlottesville (VA): 98.6
+Chattanooga (TN-GA): 92.8
+Cheyenne (WY): 90.9
+Chicago-Naperville-Elgin (IL-IN-WI): 102.6
+Chico (CA): 104.6
+Cincinnati (OH-KY-IN): 94.1
+Clarksville (TN-KY): 92.1
+Cleveland (TN): 90.9
+Cleveland-Elyria (OH): 93.0
+Coeur d'Alene (ID): 96.9
+College Station-Bryan (TX): 90.7
+Colorado Springs (CO): 97.4
+Columbia (MO): 89.3
+Columbia (SC): 92.9
+Columbus (GA-AL): 88.8
+Columbus (IN): 90.3
+Columbus (OH): 94.5
+Corpus Christi (TX): 91.3
+Corvallis (OR): 106.4
+Crestview-Fort Walton Beach-Destin (FL): 98.0
+Cumberland (MD-WV): 85.8
+Dallas-Fort Worth-Arlington (TX): 103.3
+Dalton (GA): 90.3
+Danville (IL): 86.8
+Daphne-Fairhope-Foley (AL): 94.7
+Davenport-Moline-Rock Island (IA-IL): 89.3
+Dayton-Kettering (OH): 92.3
+Decatur (AL): 90.1
+Decatur (IL): 86.6
+Deltona-Daytona Beach-Ormond Beach (FL): 98.7
+Denver-Aurora-Lakewood (CO): 105.5
+Des Moines-West Des Moines (IA): 92.7
+Detroit-Warren-Dearborn (MI): 98.0
+Dothan (AL): 88.3
+Dover (DE): 91.7
+Dubuque (IA): 89.1
+Duluth (MN-WI): 87.0
+Durham-Chapel Hill (NC): 96.6
+East Stroudsburg (PA): 95.7
+Eau Claire (WI): 91.4
+El Centro (CA): 100.1
+Elizabethtown-Fort Knox (KY): 89.4
+Elkhart-Goshen (IN): 92.6
+Elmira (NY): 92.2
+El Paso (TX): 90.2
+Enid (OK): 86.1
+Erie (PA): 91.5
+Eugene-Springfield (OR): 103.5
+Evansville (IN-KY): 89.8
+Fairbanks (AK): 99.4
+Fargo (ND-MN): 89.4
+Farmington (NM): 86.5
+Fayetteville (NC): 91.4
+Fayetteville-Springdale-Rogers (AR): 91.0
+Flagstaff (AZ): 91.3
+Flint (MI): 89.8
+Florence (SC): 88.0
+Florence-Muscle Shoals (AL): 85.6
+Fond du Lac (WI): 92.8
+Fort Collins (CO): 96.6
+Fort Smith (AR-OK): 85.1
+Fort Wayne (IN): 90.0
+Fresno (CA): 104.0
+Gadsden (AL): 87.0
+Gainesville (FL): 96.9
+Gainesville (GA): 96.1
+Gettysburg (PA): 92.7
+Glens Falls (NY): 93.6
+Goldsboro (NC): 89.7
+Grand Forks (ND-MN): 86.2
+Grand Island (NE): 87.3
+Grand Junction (CO): 92.1
+Grand Rapids-Kentwood (MI): 95.2
+Grants Pass (OR): 100.7
+Great Falls (MT): 92.6
+Greeley (CO): 96.0
+Green Bay (WI): 92.1
+Greensboro-High Point (NC): 92.7
+Greenville (NC): 91.6
+Greenville-Anderson (SC): 92.8
+Gulfport-Biloxi (MS): 89.3
+Hagerstown-Martinsburg (MD-WV): 95.1
+Hammond (LA): 87.5
+Hanford-Corcoran (CA): 98.4
+Harrisburg-Carlisle (PA): 96.5
+Harrisonburg (VA): 93.2
+Hartford-East Hartford-Middletown (CT): 102.6
+Hattiesburg (MS): 89.3
+Hickory-Lenoir-Morganton (NC): 89.2
+Hilton Head Island-Bluffton (SC): 95.7
+Hinesville (GA): 93.9
+Homosassa Springs (FL): 95.4
+Hot Springs (AR): 85.8
+Houma-Thibodaux (LA): 88.6
+Houston-The Woodlands-Sugar Land (TX): 100.2
+Huntington-Ashland (WV-KY-OH): 88.4
+Huntsville (AL): 94.4
+Idaho Falls (ID): 89.9
+Indianapolis-Carmel-Anderson (IN): 94.6
+Iowa City (IA): 91.8
+Ithaca (NY): 98.9
+Jackson (MI): 92.7
+Jackson (MS): 90.7
+Jackson (TN): 87.3
+Jacksonville (FL): 99.2
+Jacksonville (NC): 91.6
+Janesville-Beloit (WI): 91.4
+Jefferson City (MO): 87.7
+Johnson City (TN): 88.9
+Johnstown (PA): 88.1
+Jonesboro (AR): 85.7
+Joplin (MO): 85.6
+Kahului-Wailuku-Lahaina (HI): 106.3
+Kalamazoo-Portage (MI): 94.0
+Kankakee (IL): 92.3
+Kansas City (MO-KS): 93.3
+Kennewick-Richland (WA): 99.0
+Killeen-Temple (TX): 91.8
+Kingsport-Bristol (TN-VA): 85.4
+Kingston (NY): 99.0
+Knoxville (TN): 92.8
+Kokomo (IN): 89.7
+La Crosse-Onalaska (WI-MN): 91.3
+Lafayette (LA): 87.0
+Lafayette-West Lafayette (IN): 91.5
+Lake Charles (LA): 86.7
+Lake Havasu City-Kingman (AZ): 89.9
+Lakeland-Winter Haven (FL): 97.4
+Lancaster (PA): 96.3
+Lansing-East Lansing (MI): 92.8
+Laredo (TX): 87.8
+Las Cruces (NM): 89.3
+Las Vegas-Henderson-Paradise (NV): 97.4
+Lawrence (KS): 91.0
+Lawton (OK): 87.6
+Lebanon (PA): 95.3
+Lewiston (ID-WA): 87.2
+Lewiston-Auburn (ME): 100.1
+Lexington-Fayette (KY): 93.1
+Lima (OH): 87.6
+Lincoln (NE): 92.0
+Little Rock-North Little Rock-Conway (AR): 89.1
+Logan (UT-ID): 92.9
+Longview (TX): 88.4
+Longview (WA): 99.4
+Los Angeles-Long Beach-Anaheim (CA): 115.5
+Louisville/Jefferson County (KY-IN): 94.0
+Lubbock (TX): 90.9
+Lynchburg (VA): 90.3
+Macon-Bibb County (GA): 90.0
+Madera (CA): 102.9
+Madison (WI): 95.8
+Manchester-Nashua (NH): 105.1
+Manhattan (KS): 90.3
+Mankato (MN): 87.6
+Mansfield (OH): 86.6
+McAllen-Edinburg-Mission (TX): 85.6
+Medford (OR): 103.3
+Memphis (TN-MS-AR): 92.4
+Merced (CA): 99.5
+Miami-Fort Lauderdale-Pompano Beach (FL): 111.8
+Michigan City-La Porte (IN): 92.1
+Midland (MI): 90.6
+Midland (TX): 94.8
+Milwaukee-Waukesha (WI): 95.5
+Minneapolis-St. Paul-Bloomington (MN-WI): 104.5
+Missoula (MT): 93.1
+Mobile (AL): 89.4
+Modesto (CA): 105.0
+Monroe (LA): 83.6
+Monroe (MI): 93.2
+Montgomery (AL): 90.8
+Morgantown (WV): 92.3
+Morristown (TN): 87.7
+Mount Vernon-Anacortes (WA): 106.0
+Muncie (IN): 88.8
+Muskegon (MI): 91.7
+Myrtle Beach-Conway-North Myrtle Beach (SC-NC): 92.8
+Napa (CA): 111.8
+Naples-Marco Island (FL): 105.8
+Nashville-Davidson--Murfreesboro--Franklin (TN): 97.4
+New Bern (NC): 89.9
+New Haven-Milford (CT): 103.5
+New Orleans-Metairie (LA): 91.1
+New York-Newark-Jersey City (NY-NJ-PA): 112.5
+Niles (MI): 89.7
+North Port-Sarasota-Bradenton (FL): 103.6
+Norwich-New London (CT): 100.4
+Ocala (FL): 95.5
+Ocean City (NJ): 101.5
+Odessa (TX): 92.1
+Ogden-Clearfield (UT): 95.1
+Oklahoma City (OK): 91.0
+Olympia-Lacey-Tumwater (WA): 106.5
+Omaha-Council Bluffs (NE-IA): 92.5
+Orlando-Kissimmee-Sanford (FL): 101.1
+Oshkosh-Neenah (WI): 90.7
+Owensboro (KY): 90.0
+Oxnard-Thousand Oaks-Ventura (CA): 113.5
+Palm Bay-Melbourne-Titusville (FL): 100.8
+Panama City (FL): 98.0
+Parkersburg-Vienna (WV): 88.2
+Pensacola-Ferry Pass-Brent (FL): 95.6
+Peoria (IL): 88.6
+Philadelphia-Camden-Wilmington (PA-NJ-DE-MD): 103.5
+Phoenix-Mesa-Chandler (AZ): 105.5
+Pine Bluff (AR): 80.3
+Pittsburgh (PA): 94.4
+Pittsfield (MA): 93.0
+Pocatello (ID): 87.8
+Portland-South Portland (ME): 103.6
+Portland-Vancouver-Hillsboro (OR-WA): 106.6
+Port St. Lucie (FL): 101.7
+Poughkeepsie-Newburgh-Middletown (NY): 109.7
+Prescott Valley-Prescott (AZ): 95.0
+Providence-Warwick (RI-MA): 100.9
+Provo-Orem (UT): 95.0
+Pueblo (CO): 92.4
+Punta Gorda (FL): 98.4
+Racine (WI): 95.0
+Raleigh-Cary (NC): 98.0
+Rapid City (SD): 90.3
+Reading (PA): 96.0
+Redding (CA): 102.8
+Reno (NV): 97.4
+Richmond (VA): 98.0
+Riverside-San Bernardino-Ontario (CA): 107.9
+Roanoke (VA): 90.9
+Rochester (MN): 93.1
+Rochester (NY): 97.7
+Rockford (IL): 90.1
+Rocky Mount (NC): 88.2
+Rome (GA): 90.2
+Sacramento-Roseville-Folsom (CA): 108.9
+Saginaw (MI): 89.3
+St. Cloud (MN): 89.3
+St. George (UT): 96.1
+St. Joseph (MO-KS): 87.8
+St. Louis (MO-IL): 96.3
+Salem (OR): 102.4
+Salinas (CA): 113.0
+Salisbury (MD-DE): 95.1
+Salt Lake City (UT): 96.4
+San Angelo (TX): 90.9
+San Antonio-New Braunfels (TX): 93.7
+San Diego-Chula Vista-Carlsbad (CA): 111.5
+San Francisco-Oakland-Berkeley (CA): 118.2
+San Jose-Sunnyvale-Santa Clara (CA): 112.9
+San Luis Obispo-Paso Robles (CA): 110.8
+Santa Cruz-Watsonville (CA): 112.6
+Santa Fe (NM): 93.4
+Santa Maria-Santa Barbara (CA): 113.5
+Santa Rosa-Petaluma (CA): 110.1
+Savannah (GA): 95.6
+Scranton-Wilkes-Barre (PA): 93.0
+Seattle-Tacoma-Bellevue (WA): 113.0
+Sebastian-Vero Beach (FL): 96.9
+Sebring-Avon Park (FL): 91.3
+Sheboygan (WI): 90.8
+Sherman-Denison (TX): 91.8
+Shreveport-Bossier City (LA): 87.1
+Sierra Vista-Douglas (AZ): 86.7
+Sioux City (IA-NE-SD): 88.1
+Sioux Falls (SD): 90.3
+South Bend-Mishawaka (IN-MI): 91.4
+Spartanburg (SC): 90.6
+Spokane-Spokane Valley (WA): 101.0
+Springfield (IL): 90.5
+Springfield (MA): 98.4
+Springfield (MO): 89.3
+Springfield (OH): 88.7
+State College (PA): 93.2
+Staunton (VA): 92.6
+Stockton (CA): 107.4
+Sumter (SC): 86.3
+Syracuse (NY): 95.2
+Tallahassee (FL): 95.3
+Tampa-St. Petersburg-Clearwater (FL): 103.4
+Terre Haute (IN): 88.2
+Texarkana (TX-AR): 85.3
+The Villages (FL): 94.3
+Toledo (OH): 90.4
+Topeka (KS): 85.9
+Trenton-Princeton (NJ): 102.1
+Tucson (AZ): 94.3
+Tulsa (OK): 89.5
+Tuscaloosa (AL): 90.0
+Twin Falls (ID): 88.6
+Tyler (TX): 92.4
+Urban Honolulu (HI): 110.2
+Utica-Rome (NY): 92.3
+Valdosta (GA): 86.7
+Vallejo (CA): 109.2
+Victoria (TX): 90.6
+Vineland-Bridgeton (NJ): 93.7
+Virginia Beach-Norfolk-Newport News (VA-NC): 97.4
+Visalia (CA): 101.3
+Waco (TX): 90.8
+Walla Walla (WA): 98.0
+Warner Robins (GA): 91.6
+Washington-Arlington-Alexandria (DC-VA-MD-WV): 108.6
+Waterloo-Cedar Falls (IA): 88.0
+Watertown-Fort Drum (NY): 90.5
+Wausau-Weston (WI): 90.1
+Weirton-Steubenville (WV-OH): 88.8
+Wenatchee (WA): 102.0

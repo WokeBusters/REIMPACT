@@ -1,0 +1,200 @@
+{
+ "schema_version": 1,
+ "inclusion_rules": [
+  "Death confirmed by court record or official statement.",
+  "Accused people are described as charged, with the case status stated, until a court convicts them.",
+  "Every factual claim carries at least one source link.",
+  "Photos appear only with the family's permission.",
+  "No names or images of living sexual-assault survivors. Minors are named only when the case is already public through the family or court.",
+  "Each entry is re-checked when its case status changes (verdict, sentence, appeal)."
+ ],
+ "cases": [
+  {
+   "id": "us-nc-2025-iryna-zarutska",
+   "name": "Iryna Zarutska",
+   "age": 23,
+   "date_of_death": "2025-08-22",
+   "city": "Charlotte",
+   "state": "NC",
+   "country": "US",
+   "summary": "Ukrainian refugee stabbed to death aboard Charlotte's LYNX Blue Line light rail.",
+   "case_status": "charged",
+   "offender_status": "Repeat offender with prior convictions (armed robbery, felony larceny, breaking and entering) who had been released before the attack",
+   "outcome": "Decarlos Brown Jr. charged with first-degree murder (state) and a federal charge of violence against a mass-transit system. A federal judge found him incompetent to stand trial; the state case was delayed, with a hearing set for Oct 27, 2026. North Carolina passed Iryna's Law (HB 307), signed Oct 3, 2025, limiting pretrial release for violent and repeat offenders.",
+   "policy_link": "crime",
+   "photo": null,
+   "photo_permission": false,
+   "family_contacted": false,
+   "sources": [
+    "https://www.carolinajournal.com/1-year-later-the-lasting-impact-of-iryna-zarutskas-murder/",
+    "https://www.carolinajournal.com/grand-jury-indicts-decarlos-brown-in-charlotte-light-rail-killing/"
+   ],
+   "last_verified": "2026-10-10",
+   "loss_type": "killed"
+  },
+  {
+   "id": "us-ga-2024-laken-riley",
+   "name": "Laken Riley",
+   "age": 22,
+   "date_of_death": "2024-02-22",
+   "city": "Athens",
+   "state": "GA",
+   "country": "US",
+   "summary": "Nursing student at Augusta University, killed while running on a University of Georgia trail.",
+   "case_status": "convicted",
+   "offender_status": "Venezuelan national in the U.S. illegally",
+   "outcome": "Jose Ibarra convicted of murder and sentenced to life without parole, November 20, 2024. A request for a new trial was denied.",
+   "policy_link": "immigration",
+   "photo": null,
+   "photo_permission": false,
+   "family_contacted": false,
+   "sources": [
+    "https://krdo.com/news/2024/11/20/man-sentenced-to-life-in-prison-without-parole-in-the-killing-of-laken-riley/",
+    "https://www.wsbtv.com/news/local/clarke-county/laken-riley-murder-judge-denies-request-new-trial-jose-ibarra/CX5AE7HQ7NDT5DCQRJSSDLI5MM"
+   ],
+   "last_verified": "2026-10-10",
+   "loss_type": "killed"
+  },
+  {
+   "id": "us-tx-2024-jocelyn-nungaray",
+   "name": "Jocelyn Nungaray",
+   "age": 12,
+   "date_of_death": "2024-06-17",
+   "city": "Houston",
+   "state": "TX",
+   "country": "US",
+   "summary": "Found strangled in a Houston creek. According to ICE, Border Patrol had arrested both suspects near El Paso months earlier and released them with notices to appear.",
+   "case_status": "charged",
+   "offender_status": "Two Venezuelan nationals",
+   "outcome": "Johan Jose Martinez-Rangel and Franklin Pena charged with capital murder; prosecutors are seeking the death penalty. Awaiting trial as of last verification.",
+   "policy_link": "immigration",
+   "photo": null,
+   "photo_permission": false,
+   "family_contacted": false,
+   "sources": [
+    "https://abc11.com/post/jocelyn-nungaray-strangled-2-capital-murder-suspects-were-arrested-ice/14985217/",
+    "https://abc13.com/post/joceyln-nungaray-murder-harris-county-da-seeks-death-penalty-men-accused-houston-girls/15652915/"
+   ],
+   "last_verified": "2026-10-10",
+   "needs_update": "Check for trial date or verdict.",
+   "loss_type": "killed"
+  },
+  {
+   "id": "us-md-2023-rachel-morin",
+   "name": "Rachel Morin",
+   "age": 37,
+   "date_of_death": "2023-08",
+   "city": "Bel Air",
+   "state": "MD",
+   "country": "US",
+   "summary": "Mother of five, killed on the Ma & Pa Heritage Trail in Bel Air, Maryland.",
+   "case_status": "convicted",
+   "offender_status": "Entered the U.S. illegally in February 2023 after being suspected of a murder in El Salvador; DHS said he had been expelled three times before",
+   "outcome": "Victor Martinez-Hernandez convicted of first-degree murder, rape and kidnapping; sentenced August 11, 2025 to two consecutive life terms without parole plus 40 years.",
+   "policy_link": "immigration",
+   "photo": null,
+   "photo_permission": false,
+   "family_contacted": false,
+   "sources": [
+    "https://www.courttv.com/news/rachel-morins-killer-given-two-life-sentences-without-parole/"
+   ],
+   "last_verified": "2026-10-10",
+   "loss_type": "killed"
+  },
+  {
+   "id": "us-ia-2018-mollie-tibbetts",
+   "name": "Mollie Tibbetts",
+   "age": 20,
+   "date_of_death": "2018-07-18",
+   "city": "Brooklyn",
+   "state": "IA",
+   "country": "US",
+   "summary": "College student who disappeared while running near Brooklyn, Iowa; her body was found in a cornfield.",
+   "case_status": "convicted",
+   "offender_status": "Testified he entered the U.S. illegally from Mexico as a teenager",
+   "outcome": "Cristhian Bahena Rivera convicted of first-degree murder (May 2021); sentenced to life without parole, August 30, 2021.",
+   "policy_link": "immigration",
+   "photo": null,
+   "photo_permission": false,
+   "family_contacted": false,
+   "sources": [
+    "https://www.news4jax.com/news/national/2021/08/30/man-gets-life-sentence-in-2018-killing-of-mollie-tibbetts/"
+   ],
+   "last_verified": "2026-10-10",
+   "note": "Date is the date she disappeared.",
+   "loss_type": "killed"
+  },
+  {
+   "id": "us-md-2022-kayla-hamilton",
+   "name": "Kayla Hamilton",
+   "age": 20,
+   "date_of_death": "2022-07-27",
+   "city": "Aberdeen",
+   "state": "MD",
+   "country": "US",
+   "summary": "A 20-year-old woman with autism, strangled in her home in Aberdeen, Maryland.",
+   "case_status": "convicted",
+   "offender_status": "MS-13 member who entered as an unaccompanied minor at Rio Grande City, Texas, in March 2022, according to testimony to the Senate Judiciary Committee",
+   "outcome": "Walter Javier Martinez pleaded guilty to murder and was sentenced to 70 years. As a juvenile at the time, he could not receive life without parole. He had been enrolled in a Maryland high school while a murder suspect.",
+   "policy_link": "immigration",
+   "loss_type": "killed",
+   "photo": null,
+   "photo_permission": false,
+   "family_contacted": false,
+   "sources": [
+    "https://www.foxbaltimore.com/news/local/19-year-old-illegal-immigrant-sentenced-to-70-years-for-the-murder-of-kayla-hamilton",
+    "https://mcac.maryland.gov/?p=5623",
+    "https://www.judiciary.senate.gov/download/2025-07-22-pm_-testimony_-noblespdf?download=1"
+   ],
+   "last_verified": "2026-10-10"
+  },
+  {
+   "id": "us-mi-2024-ruby-garcia",
+   "name": "Ruby Garcia",
+   "age": "",
+   "date_of_death": "2024-03-22",
+   "city": "Grand Rapids",
+   "state": "MI",
+   "country": "US",
+   "summary": "Shot and left on the side of U.S. 131 in Grand Rapids, Michigan.",
+   "case_status": "convicted",
+   "offender_status": "Mexican national in the U.S. illegally who had been deported in 2020",
+   "outcome": "Brandon Ortiz-Vite pleaded guilty to murder and was sentenced in November 2024 to 39 years in prison.",
+   "policy_link": "immigration",
+   "loss_type": "killed",
+   "photo": null,
+   "photo_permission": false,
+   "family_contacted": false,
+   "sources": [
+    "https://www.cbsnews.com/amp/detroit/news/mexican-man-sentenced-39-years-killing-girlfriend-michigan",
+    "https://hoodline.com/2024/11/brandon-ortiz-vite-sentenced-to-37-100-years-for-murder-of-girlfriend-ruby-garcia-in-grand-rapids/"
+   ],
+   "last_verified": "2026-10-10",
+   "needs_update": "Add age from court record."
+  },
+  {
+   "id": "us-nc-2022-payton-mcnabb",
+   "name": "Payton McNabb",
+   "age": 17,
+   "date_of_death": "2022",
+   "city": "",
+   "state": "NC",
+   "country": "US",
+   "summary": "High school volleyball player who suffered a traumatic brain injury when a ball spiked by a transgender opponent struck her in the face. She lives with severe headaches, balance problems and impaired vision, and never played again.",
+   "case_status": "injured",
+   "offender_status": "",
+   "outcome": "She became a public advocate; North Carolina's Fairness in Women's Sports Act became law in August 2023 over a veto. She testified to Congress on May 7, 2025.",
+   "policy_link": "dei",
+   "loss_type": "injured",
+   "photo": null,
+   "photo_permission": false,
+   "family_contacted": false,
+   "sources": [
+    "https://www.carolinajournal.com/mcnabb-testifies-before-doge-subcommittee/"
+   ],
+   "last_verified": "2026-10-10",
+   "note": "Living and public about her injury; listed under Harmed, not In Memoriam."
+  }
+ ],
+ "statement": "Policies can take lives. Whether through the mistakes of far-left lawmakers or cold-hearted decisions, the lives taken will be remembered here, even when the mainstream media looks away. Not for politics, but because someone has to."
+}

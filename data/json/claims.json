@@ -1,0 +1,193 @@
+{
+ "schema_version": 1,
+ "rules": [
+  "Each item sets what happened next to how it was reported or claimed, in our own words.",
+  "Video and articles are linked, never embedded; nothing plays automatically.",
+  "Constitutional claims show the actual text and the court's current answer, including when the court sided against the administration."
+ ],
+ "media": [
+  {
+   "id": "bbc-panorama-2025",
+   "title": "BBC Panorama splices Trump's January 6 speech",
+   "outlet": "BBC",
+   "date": "2025-11",
+   "happened": "In his January 6, 2021 speech, Trump said supporters would walk to the Capitol early on, and said \"we fight like hell\" more than 50 minutes later.",
+   "reported": "A 2024 Panorama documentary joined the two lines into one 12-second clip, so they played as a single, direct call to march and fight.",
+   "outcome": "The BBC apologised, saying the edit unintentionally gave the impression of a direct call for violent action, and pulled the programme. Director-General Tim Davie and news chief Deborah Turness resigned. The BBC refused compensation after Trump threatened a $1 billion suit.",
+   "verdict": "Edit admitted",
+   "state": null,
+   "links": [
+    {
+     "label": "Read: BBC apology and resignations",
+     "url": "https://www.namibian.com.na/bbc-apologises-to-trump-over-panorama-edit-but-refuses-to-pay-compensation/"
+    }
+   ]
+  },
+  {
+   "id": "cbs-60-minutes-2024",
+   "title": "60 Minutes airs two different Harris answers to one question",
+   "outlet": "CBS / Paramount",
+   "date": "2025-07",
+   "happened": "Kamala Harris gave one long answer to a question in a 2024 interview.",
+   "reported": "60 Minutes and Face the Nation each aired a different portion of that answer, so she appeared to answer the same question two different ways. CBS said both clips came from her longer reply, edited for length.",
+   "outcome": "Paramount paid $16 million to settle Trump's suit, directed to his future presidential library, and agreed to release transcripts of future candidate interviews. There was no apology or admission of wrongdoing.",
+   "verdict": "Settled, no admission",
+   "state": null,
+   "links": [
+    {
+     "label": "Read: settlement terms",
+     "url": "https://www.boston.com/news/business/2025/07/02/paramount-to-pay-16-million-settlement-trump-over-60-minutes-interview/"
+    }
+   ]
+  },
+  {
+   "id": "musk-gesture-2025",
+   "title": "Elon Musk's inauguration-day gesture",
+   "outlet": "Multiple outlets and Democratic officials",
+   "date": "2025-01-20",
+   "happened": "At a January 20, 2025 rally, Musk put his hand on his chest and swept his arm out toward the crowd, twice, saying his heart went out to them.",
+   "reported": "Several outlets and Democratic members of Congress called it a Nazi or fascist salute.",
+   "outcome": "The Anti-Defamation League said it was an awkward gesture made in enthusiasm, not a Nazi salute. Musk denied it and called the coverage propaganda. A former ADL director and others disagreed.",
+   "verdict": "Disputed: intent unproven",
+   "state": null,
+   "links": [
+    {
+     "label": "Read: what was said and who said what",
+     "url": "https://unpacked.media/did-elon-musk-give-a-nazi-salute-at-donald-trumps-inauguration/"
+    }
+   ]
+  },
+  {
+   "id": "walz-shirley-2026",
+   "title": "\"Conspiracy theorists\" vs. the Minnesota fraud cases",
+   "outlet": "Gov. Tim Walz (D-MN)",
+   "date": "2026-01",
+   "happened": "Federal prosecutors had charged 98 people in Minnesota social-services fraud cases, with investigators putting possible losses near $9 billion.",
+   "reported": "After Nick Shirley's viral video, Walz called the effort irresponsible and accused \"right-wing conspiracy theorists\" of trespassing at child-care centers.",
+   "outcome": "On January 5, 2026, Walz announced he would not seek reelection; the House Oversight Committee opened its own investigation. Shirley's claims about the specific day-care centers in his video have not been independently verified.",
+   "verdict": "Fraud real; specific claims unverified",
+   "state": "MN",
+   "links": [
+    {
+     "label": "Read: Walz exit and Oversight probe",
+     "url": "https://wjla.com/news/nation-world/fraud-probe-intensifies-as-walz-opts-out-of-reelection-house-oversight-takes-action-nick-shirley-investigation-james-comer"
+    },
+    {
+     "label": "Read: who Nick Shirley is (NPR)",
+     "url": "https://www.npr.org/2025/12/31/nx-s1-5662600/nick-shirley-minnesota-fraud"
+    }
+   ]
+  }
+ ],
+ "reporters": [
+  {
+   "id": "shirley-ab2624",
+   "name": "Nick Shirley",
+   "role": "Independent YouTube journalist, 1.29M subscribers",
+   "state": "CA",
+   "summary": "After Shirley announced on January 31, 2026 that he was investigating alleged fraud in California, Gov. Newsom criticized \"right-wing provocateurs,\" Attorney General Rob Bonta disputed the fraud claims, and Assemblywoman Mia Bonta introduced AB 2624 on February 20. Critics nicknamed it the \"Stop Nick Shirley Act.\"",
+   "what_the_law_does": "Lets workers at immigration-service organizations request in writing that their identifying information not be published, and restricts publishing it after such a request. Gov. Newsom signed it.",
+   "status": "Shirley sued California on September 4, 2026, arguing the law violates the First Amendment and targets journalists investigating these organizations. He is not seeking damages.",
+   "links": [
+    {
+     "label": "Read: the lawsuit",
+     "url": "https://www.dailysignal.com/?p=227491"
+    }
+   ]
+  }
+ ],
+ "constitution": [
+  {
+   "id": "birthright",
+   "claim": "Critics: the order ending birthright citizenship for children of parents here illegally or temporarily is unconstitutional.",
+   "clause": "Fourteenth Amendment, Section 1",
+   "text": "All persons born or naturalized in the United States, and subject to the jurisdiction thereof, are citizens of the United States and of the State wherein they reside.",
+   "ruling": "Trump v. Barbara (June 30, 2026): the Court held Executive Order 14160 violates the Citizenship Clause, reading \"jurisdiction\" in its ordinary sense and following United States v. Wong Kim Ark (1898). Justices Thomas, Gorsuch and Alito dissented.",
+   "verdict": "Ruled against the administration",
+   "links": [
+    {
+     "label": "Read: Congressional Research Service summary",
+     "url": "https://www.everycrsreport.com/reports/LSB11468.html"
+    }
+   ]
+  },
+  {
+   "id": "ieepa-tariffs",
+   "claim": "Critics: emergency tariffs under IEEPA exceed the President's power; taxing imports belongs to Congress.",
+   "clause": "Article I, Section 8",
+   "text": "The Congress shall have Power To lay and collect Taxes, Duties, Imposts and Excises...",
+   "ruling": "The Court struck down the IEEPA tariffs 6–3 on February 20, 2026. The administration replaced them with a temporary 10% tariff under Section 122 of the Trade Act of 1974.",
+   "verdict": "Ruled against the administration",
+   "links": [
+    {
+     "label": "Read: Steptoe analysis",
+     "url": "https://www.steptoe.com/en/news-publications/global-trade-and-investment-law-blog/us-supreme-court-strikes-down-ieepa-tariffs.html"
+    }
+   ]
+  },
+  {
+   "id": "skrmetti",
+   "claim": "Critics: state bans on medical transition for minors violate equal protection.",
+   "clause": "Fourteenth Amendment, Section 1",
+   "text": "...nor deny to any person within its jurisdiction the equal protection of the laws.",
+   "ruling": "United States v. Skrmetti (June 18, 2025): the Court upheld Tennessee's ban 6–3.",
+   "verdict": "Upheld",
+   "links": [
+    {
+     "label": "Read: KFF summary",
+     "url": "https://www.kff.org/lgbtq/what-are-the-implications-of-the-skrmetti-ruling-for-minors-access-to-gender-affirming-care/"
+    }
+   ]
+  },
+  {
+   "id": "education-rif",
+   "claim": "Critics: cutting the Education Department's staff by about half unlawfully dismantles an agency Congress created.",
+   "clause": "Article II, Section 3",
+   "text": "...he shall take Care that the Laws be faithfully executed...",
+   "ruling": "McMahon v. New York (July 14, 2025): the Court let the layoffs proceed while the lawsuit continues. This was an emergency order, not a final ruling on the merits.",
+   "verdict": "Allowed to proceed (interim)",
+   "links": [
+    {
+     "label": "Read: K-12 Dive",
+     "url": "https://www.k12dive.com/news/supreme-court-new-york-mcmahon-emergency-order-RIF-layoffs-education-department/753003/"
+    }
+   ]
+  }
+ ],
+ "precedent": [
+  {
+   "id": "strikes",
+   "claim": "\"Lethal strikes without trial have never been done.\"",
+   "then": "Under President Obama, the U.S. carried out 563 covert drone and air strikes in Pakistan, Somalia and Yemen (2009–2016), reportedly killing 384 to 807 civilians. Under President Bush: 57.",
+   "now": "U.S. strikes on alleged drug boats since September 2025 had killed up to 126 people in at least 36 strikes as of January 2026, per the U.S. military.",
+   "note": "The legality of the boat strikes, including a follow-up strike that killed survivors, is disputed by legal experts and Democratic lawmakers.",
+   "links": [
+    {
+     "label": "Read: Bureau of Investigative Journalism",
+     "url": "https://www.thebureauinvestigates.com/stories/2017-01-17/obamas-covert-drone-war-in-numbers-ten-times-more-strikes-than-bush"
+    },
+    {
+     "label": "Read: WLRN boat-strike toll",
+     "url": "https://www.wlrn.org/americas/2026-01-27/death-toll-from-us-strikes-on-alleged-drug-boats-reaches-126-people"
+    }
+   ]
+  },
+  {
+   "id": "deportations",
+   "claim": "\"Mass deportation on this scale is unprecedented.\"",
+   "then": "President Obama carried out 3,094,208 formal removals in FY2009–FY2016. The single-year record is 438,421 (FY2013).",
+   "now": "ICE reported 356,389 removals in FY2026 as of late July 2026.",
+   "note": "Absolute numbers are near Obama-era records; as a share of the unauthorized population they are lower.",
+   "links": [
+    {
+     "label": "Read: Migration Policy Institute",
+     "url": "https://www.migrationpolicy.org/article/obama-record-deportations-deporter-chief-or-not"
+    },
+    {
+     "label": "Read: ICE FY2026 figures (ABC)",
+     "url": "https://www.goodmorningamerica.com/news/story/ice-350000-individuals-removed-fiscal-year-2026-134948878"
+    }
+   ]
+  }
+ ]
+}
